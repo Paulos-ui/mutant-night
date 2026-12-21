@@ -1,0 +1,16 @@
+{"t":"2026-12-20T21:43:27.096Z","pid":20064,"kind":"night.start","mutants":2,"publish":false,"from":0}
+{"t":"2026-12-20T21:43:27.155Z","pid":20064,"kind":"mutant.start","key":"9be205fc5e","file":"src/lib/isEmail.js","line":10,"mutator":"BooleanLiteral","status":"pending"}
+{"t":"2026-12-20T21:43:27.156Z","pid":20064,"kind":"smith.start","key":"9be205fc5e","attempt":1}
+{"t":"2026-12-20T21:52:32.446Z","pid":20064,"kind":"smith.done","key":"9be205fc5e","ok":false,"seconds":544,"usd":0,"wroteTest":true,"error":"tool: apply_patch, test/mutants/isEmail.9be205fc5e.test.js\ntool: shell, npx mocha --require @babel/register test/mutants/isEmail.9be205fc5e.test.js\ntool: task_output, 4\n\nwarning: --timeout elapsed; cancelling the run and finalizing the session"}
+{"t":"2026-12-20T21:52:32.916Z","pid":20064,"kind":"warden.verify","key":"9be205fc5e"}
+{"t":"2026-12-20T22:00:10.350Z","pid":17992,"kind":"night.resume","mutants":2,"publish":false,"from":1}
+{"t":"2026-12-20T22:00:10.439Z","pid":17992,"kind":"mutant.start","key":"9be205fc5e","file":"src/lib/isEmail.js","line":10,"mutator":"BooleanLiteral","status":"pending"}
+{"t":"2026-12-20T22:00:10.440Z","pid":17992,"kind":"warden.leftover","key":"9be205fc5e","testFile":"test/mutants/isEmail.9be205fc5e.test.js"}
+{"t":"2026-12-20T22:00:10.440Z","pid":17992,"kind":"warden.verify","key":"9be205fc5e"}
+{"t":"2026-12-20T22:01:00.258Z","pid":17992,"kind":"warden.verdict","key":"9be205fc5e","verdict":"killed","reason":"passes on the original, fails on the mutant, full suite green"}
+{"t":"2026-12-20T22:01:00.364Z","pid":17992,"kind":"mutant.start","key":"2943e7131b","file":"src/lib/isEmail.js","line":68,"mutator":"ConditionalExpression","status":"pending"}
+{"t":"2026-12-20T22:01:00.365Z","pid":17992,"kind":"smith.start","key":"2943e7131b","attempt":1}
+{"t":"2026-12-20T22:10:26.947Z","pid":17992,"kind":"smith.done","key":"2943e7131b","ok":false,"seconds":565,"usd":0,"wroteTest":true,"error":"tool: shell, npx mocha --require @babel/register test/mutants/isEmail.2943e7131b.test.js\ntool: shell, npx mocha --require @babel/register test/mutants/isEmail.2943e7131b.test.js, failed: the apply_patch call before it in this response (call 1) failed, so this command was skipped: it would have checked the files that edit left unchanged; run it again once the edit applies\ntool: apply_patch, failed: control character (\\u0000-\\u001F) found while parsing a string at line 2 column 0\ntool: write_file, test/mutants/isEmail.2943e7131b.test.js\ntool: shell, npx mocha --require @babel/register test/mutants/isEmail.2943e7131b.test.js"}
+{"t":"2026-12-20T22:10:27.691Z","pid":17992,"kind":"warden.verify","key":"2943e7131b"}
+{"t":"2026-12-20T22:13:41.094Z","pid":17992,"kind":"warden.verdict","key":"2943e7131b","verdict":"killed","reason":"passes on the original, fails on the mutant, full suite green"}
+{"t":"2026-12-20T22:13:41.243Z","pid":17992,"kind":"night.end","workflowStatus":"succeeded","summary":{"verified-local":2},"costUsd":0}

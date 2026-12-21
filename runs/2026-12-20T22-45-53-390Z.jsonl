@@ -1,0 +1,7 @@
+{"t":"2026-12-20T22:45:53.425Z","pid":11832,"kind":"night.start","mutants":1,"publish":false,"from":0}
+{"t":"2026-12-20T22:45:53.457Z","pid":11832,"kind":"mutant.start","key":"034b8ef6e6","file":"src/lib/isEmail.js","line":110,"mutator":"ConditionalExpression","status":"pending"}
+{"t":"2026-12-20T22:45:53.458Z","pid":11832,"kind":"smith.start","key":"034b8ef6e6","attempt":1}
+{"t":"2026-12-20T22:54:55.982Z","pid":11832,"kind":"smith.done","key":"034b8ef6e6","ok":false,"seconds":542,"usd":0,"wroteTest":true,"error":"tirion: session sess_5509bd68b6b5d015\ntool: read_slice, src/lib/isEmail.js\ntool: read_slice, test/testFunctions.js\ntool: write_file, test/mutants/isEmail.034b8ef6e6.test.js"}
+{"t":"2026-12-20T22:54:55.984Z","pid":11832,"kind":"warden.verify","key":"034b8ef6e6"}
+{"t":"2026-12-20T22:56:31.156Z","pid":11832,"kind":"warden.verdict","key":"034b8ef6e6","verdict":"killed","reason":"passes on the original, fails on the mutant, full suite green"}
+{"t":"2026-12-20T22:56:31.237Z","pid":11832,"kind":"night.end","workflowStatus":"succeeded","summary":{"verified-local":1},"costUsd":0}

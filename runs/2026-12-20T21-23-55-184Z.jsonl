@@ -1,0 +1,7 @@
+{"t":"2026-12-20T21:23:55.197Z","pid":21116,"kind":"night.start","mutants":1,"publish":false,"from":0}
+{"t":"2026-12-20T21:23:55.233Z","pid":21116,"kind":"mutant.start","key":"6e8269e22e","file":"src/lib/isEmail.js","line":38,"mutator":"Regex","status":"pending"}
+{"t":"2026-12-20T21:23:55.234Z","pid":21116,"kind":"smith.start","key":"6e8269e22e","attempt":1}
+{"t":"2026-12-20T21:33:14.233Z","pid":21116,"kind":"smith.done","key":"6e8269e22e","ok":false,"seconds":559,"usd":0,"wroteTest":true,"error":"tool: read_slice, test/testFunctions.js\ntool: apply_patch\ntool: apply_patch, failed: control character (\\u0000-\\u001F) found while parsing a string at line 2 column 0\ntool: write_file, test/mutants/isEmail.6e8269e22e.test.js\ntool: shell, npx mocha --require @babel/register test/mutants/isEmail.6e8269e22e.test.js"}
+{"t":"2026-12-20T21:33:14.237Z","pid":21116,"kind":"warden.verify","key":"6e8269e22e"}
+{"t":"2026-12-20T21:36:28.866Z","pid":21116,"kind":"warden.verdict","key":"6e8269e22e","verdict":"killed","reason":"passes on the original, fails on the mutant, full suite green"}
+{"t":"2026-12-20T21:36:28.890Z","pid":21116,"kind":"night.end","workflowStatus":"succeeded","summary":{"verified-local":1},"costUsd":0}

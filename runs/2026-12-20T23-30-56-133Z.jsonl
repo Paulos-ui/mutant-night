@@ -1,0 +1,22 @@
+{"t":"2026-12-20T23:30:56.168Z","pid":9484,"kind":"night.start","mutants":1,"publish":false,"from":0}
+{"t":"2026-12-20T23:30:56.246Z","pid":9484,"kind":"mutant.start","key":"cb8fa62fde","file":"src/lib/isEmail.js","line":92,"mutator":"EqualityOperator","status":"pending"}
+{"t":"2026-12-20T23:30:56.247Z","pid":9484,"kind":"smith.start","key":"cb8fa62fde","attempt":1}
+{"t":"2026-12-20T23:44:47.558Z","pid":9484,"kind":"smith.done","key":"cb8fa62fde","ok":true,"seconds":831,"usd":0.004099,"wroteTest":true}
+{"t":"2026-12-20T23:44:47.559Z","pid":9484,"kind":"warden.verify","key":"cb8fa62fde"}
+{"t":"2026-12-20T23:44:48.099Z","pid":9484,"kind":"night.end","workflowStatus":"failed","summary":{"pending":1},"costUsd":0.0041}
+{"t":"2026-12-20T23:47:42.120Z","pid":19764,"kind":"night.resume","mutants":1,"publish":false,"from":1}
+{"t":"2026-12-20T23:47:42.190Z","pid":19764,"kind":"mutant.start","key":"cb8fa62fde","file":"src/lib/isEmail.js","line":92,"mutator":"EqualityOperator","status":"pending"}
+{"t":"2026-12-20T23:47:42.191Z","pid":19764,"kind":"warden.leftover","key":"cb8fa62fde","testFile":"test/mutants/isEmail.cb8fa62fde.test.js"}
+{"t":"2026-12-20T23:47:42.192Z","pid":19764,"kind":"warden.verify","key":"cb8fa62fde"}
+{"t":"2026-12-20T23:47:42.426Z","pid":19764,"kind":"mutant.error","key":"cb8fa62fde","error":"Error: git checkout -- src/lib/isEmail.js failed: fatal: Unable to create 'C:/Users/MY PC/Desktop/mutant-night/targets/validator/.git/index.lock': File exists.\n\nAnother git process seems to be running in this repository, or the lock file may be stale\n    at mustGit (file:///C:/Users/MY%20PC/Desktop/mutant-night/src/warden.mjs:13:27)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async restoreSource (file:///C:/Users/MY%20PC/Desktop/mutant-night/src/warden.mjs:30:3)\n    at async verify (file:///C:/Users/MY%20PC/Desktop/mutant-night/src/warden.mjs:40:3)\n    at async handleMutant (file:///C:/Users/MY%20PC/Desktop/mutant-night/src/pipeline.mjs:70:18)\n    at async Object.execute (file:///C:/Users/MY%20PC/Desktop/mutant-night/src/workflow.mjs:37:19)\n    at async ToolRegistry.executeOnce (file:///C:/Users/MY%20PC/Desktop/mutant-night/node_modules/@future-agi/omega-core/dist/tools.js:675:27)\n    at async ToolRegistry.execute (file:///C:/Users/MY%20PC/Desktop/mutant-night/node_modules/@future-agi/omega-core/dist/tools.js:538:20)\n    at async inScope (file:///C:/Users/MY%20PC/Desktop/mutant-night/node_modules/@future-agi/omega-core/dist/trace-context/active-trace-headers.js:26:16)\n    at async runWithWorkflowInterrupts (file:///C:/Users/MY%20PC/Desktop/mutant-night/node_modules/@future-agi/omega-core/dist/workflow-tool-interrupt.js:91:18)"}
+{"t":"2026-12-20T23:47:42.460Z","pid":19764,"kind":"night.end","workflowStatus":"failed","summary":{"pending":1},"costUsd":0.0041}
+{"t":"2026-12-20T23:56:12.421Z","pid":19624,"kind":"night.resume","mutants":1,"publish":false,"from":1}
+{"t":"2026-12-20T23:56:13.456Z","pid":19624,"kind":"mutant.start","key":"cb8fa62fde","file":"src/lib/isEmail.js","line":92,"mutator":"EqualityOperator","status":"pending"}
+{"t":"2026-12-20T23:56:13.796Z","pid":19624,"kind":"warden.leftover","key":"cb8fa62fde","testFile":"test/mutants/isEmail.cb8fa62fde.test.js"}
+{"t":"2026-12-20T23:56:13.797Z","pid":19624,"kind":"warden.verify","key":"cb8fa62fde"}
+{"t":"2026-12-21T00:13:11.006Z","pid":14788,"kind":"night.resume","mutants":1,"publish":false,"from":1}
+{"t":"2026-12-21T00:13:11.196Z","pid":14788,"kind":"mutant.start","key":"cb8fa62fde","file":"src/lib/isEmail.js","line":92,"mutator":"EqualityOperator","status":"pending"}
+{"t":"2026-12-21T00:13:11.405Z","pid":14788,"kind":"warden.leftover","key":"cb8fa62fde","testFile":"test/mutants/isEmail.cb8fa62fde.test.js"}
+{"t":"2026-12-21T00:13:11.552Z","pid":14788,"kind":"warden.verify","key":"cb8fa62fde"}
+{"t":"2026-12-21T00:17:22.639Z","pid":14788,"kind":"warden.verdict","key":"cb8fa62fde","verdict":"killed","reason":"passes on the original, fails on the mutant, full suite green"}
+{"t":"2026-12-21T00:17:22.669Z","pid":14788,"kind":"night.end","workflowStatus":"succeeded","summary":{"verified-local":1},"costUsd":0.0041}

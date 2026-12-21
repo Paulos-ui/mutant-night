@@ -1,0 +1,21 @@
+{
+  "name": "mutant-night",
+  "version": "0.1.0",
+  "description": "Overnight agents that find code your tests don't really check, write the missing tests, and open pull requests gated by SonarQube.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "mutant-night": "src/cli.mjs"
+  },
+  "scripts": {
+    "night": "node --env-file-if-exists=.env src/cli.mjs",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.5.0"
+  }
+}

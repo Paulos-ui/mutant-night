@@ -1,0 +1,6 @@
+{"t":"2026-12-20T21:39:49.531Z","pid":17748,"kind":"night.start","mutants":1,"publish":true,"from":0}
+{"t":"2026-12-20T21:39:49.570Z","pid":17748,"kind":"mutant.start","key":"6e8269e22e","file":"src/lib/isEmail.js","line":38,"mutator":"Regex","status":"verified"}
+{"t":"2026-12-20T21:40:40.702Z","pid":17748,"kind":"warden.pr","key":"6e8269e22e","branch":"mutant-night/6e8269e22e","pr":1,"url":"https://github.com/Paulos-ui/validator.js/pull/1","reused":false}
+{"t":"2026-12-20T21:40:40.703Z","pid":17748,"kind":"warden.gate.wait","key":"6e8269e22e","pr":1}
+{"t":"2026-12-20T21:41:11.903Z","pid":17748,"kind":"warden.gate","key":"6e8269e22e","pr":1,"status":"OK"}
+{"t":"2026-12-20T21:41:12.027Z","pid":17748,"kind":"night.end","workflowStatus":"succeeded","summary":{"done":1},"costUsd":0}

@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# local experiments and scratch output
+.spike/
+.stryker-tmp/
+reports/mutation/
+
+# agent state (checkpoints, effects journals); finished run logs live in runs/ and are committed
+.state/
+*.tmp
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+targets/

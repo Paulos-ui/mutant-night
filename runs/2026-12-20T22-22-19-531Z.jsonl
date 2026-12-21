@@ -1,0 +1,12 @@
+{"t":"2026-12-20T22:22:19.550Z","pid":14276,"kind":"night.start","mutants":1,"publish":false,"from":0}
+{"t":"2026-12-20T22:22:19.801Z","pid":14276,"kind":"mutant.start","key":"64f4119293","file":"src/lib/isEmail.js","line":100,"mutator":"EqualityOperator","status":"pending"}
+{"t":"2026-12-20T22:22:19.803Z","pid":14276,"kind":"smith.start","key":"64f4119293","attempt":1}
+{"t":"2026-12-20T22:31:28.457Z","pid":14276,"kind":"smith.done","key":"64f4119293","ok":false,"seconds":548,"usd":0.003824,"wroteTest":true,"error":"tool: read_slice, src/lib/isEmail.js\ntool: read_slice, test/testFunctions.js\ntool: read_slice, src/lib/util/checkHost.js\ntool: write_file, test/mutants/isEmail.64f4119293.test.js\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session"}
+{"t":"2026-12-20T22:31:28.458Z","pid":14276,"kind":"warden.verify","key":"64f4119293"}
+{"t":"2026-12-20T22:32:59.457Z","pid":14276,"kind":"warden.verdict","key":"64f4119293","verdict":"rejected","reason":"the new test still passes when the mutation is applied, so it does not detect it"}
+{"t":"2026-12-20T22:32:59.473Z","pid":14276,"kind":"smith.start","key":"64f4119293","attempt":2}
+{"t":"2026-12-20T22:42:04.985Z","pid":14276,"kind":"smith.done","key":"64f4119293","ok":false,"seconds":544,"usd":0,"wroteTest":false,"error":"tirion: session sess_7ba23ad628f580dd\ntool: read_slice, src/lib/isEmail.js\ntool: read_slice, test/testFunctions.js"}
+{"t":"2026-12-20T22:42:04.987Z","pid":14276,"kind":"warden.verify","key":"64f4119293"}
+{"t":"2026-12-20T22:42:08.168Z","pid":14276,"kind":"warden.verdict","key":"64f4119293","verdict":"rejected","reason":"no test file was written at test/mutants/isEmail.64f4119293.test.js"}
+{"t":"2026-12-20T22:42:08.174Z","pid":14276,"kind":"mutant.needs-human","key":"64f4119293","reason":"no test file was written at test/mutants/isEmail.64f4119293.test.js"}
+{"t":"2026-12-20T22:42:08.380Z","pid":14276,"kind":"night.end","workflowStatus":"succeeded","summary":{"needs-human":1},"costUsd":0.0038}
