@@ -1,15 +1,17 @@
 #!/usr/bin/env node
 // Hand one brief to Tirion and let it build that piece of Mutant Night:
-//   node scripts/tirion-build.mjs briefs/morning-report.md
+//   node scripts/tirion-build.mjs morning-report      (reads briefs/morning-report.md)
 // Tirion gets file access only. Tests and review happen after it finishes.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { config } from "../src/config.mjs";
-import { insideDir } from "../src/paths.mjs";
 import { childEnv, run } from "../src/proc.mjs";
 
-const brief = process.argv[2] && insideDir(process.argv[2], join(config.root, "briefs"));
-if (!brief) { console.error("usage: node scripts/tirion-build.mjs <brief.md>"); process.exit(2); }
+// The argument only picks a name; the path comes from the actual listing of briefs/.
+const briefsDir = join(config.root, "briefs");
+const name = readdirSync(briefsDir).find((f) => f === `${process.argv[2]}.md`);
+if (!name) { console.error(`usage: node scripts/tirion-build.mjs <name>, one of: ${readdirSync(briefsDir).map((f) => f.replace(/\.md$/, "")).join(", ")}`); process.exit(2); }
+const brief = join(briefsDir, name);
 
 const timeoutS = 1500;
 const r = await run(config.tirion, [
