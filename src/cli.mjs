@@ -3,6 +3,7 @@ import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { loadMutant, runLog, writeJsonAtomic } from "./ledger.mjs";
+import { insideDir } from "./paths.mjs";
 import { survivorsFrom } from "./mutants.mjs";
 import { buildReport, renderReport } from "./report.mjs";
 import { config } from "./config.mjs";
@@ -41,7 +42,7 @@ function readEvents(path) {
 }
 
 function survivorsFor(plan) {
-  const all = survivorsFrom(JSON.parse(readFileSync(plan.report, "utf8")));
+  const all = survivorsFrom(JSON.parse(readFileSync(insideDir(plan.report), "utf8")));
   const byKey = new Map(all.map((s) => [s.key, s]));
   return plan.keys.map((k) => {
     const s = byKey.get(k);
@@ -79,7 +80,7 @@ async function main() {
 
   if (cmd === "start") {
     if (!values.report) throw new Error("start needs --report <stryker.json>");
-    const report = resolve(values.report);
+    const report = insideDir(values.report);
     let survivors = survivorsFrom(JSON.parse(readFileSync(report, "utf8")));
     if (values.only) { const want = new Set(values.only.split(",")); survivors = survivors.filter((s) => want.has(s.key)); }
     if (values.limit) survivors = survivors.slice(0, Number(values.limit));
@@ -114,7 +115,7 @@ async function main() {
     if (!plan) throw new Error("no planned night to report: no planned night in .state/run.json");
     const mutants = survivorsFor(plan).map((survivor) => ({ survivor, record: loadMutant(survivor) }));
     const events = readEvents(join(config.runsDir, `${plan.runId}.jsonl`));
-    const out = resolve(values.out ?? join(config.runsDir, `${plan.runId}.html`));
+    const out = values.out ? insideDir(values.out) : join(config.runsDir, `${plan.runId}.html`);
     writeFileSync(out, renderReport(buildReport({ plan, mutants, events })), "utf8");
     console.log(out);
     return 0;

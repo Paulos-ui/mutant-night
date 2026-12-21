@@ -8,12 +8,19 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { config } from "../src/config.mjs";
+import { TASKKILL, insideDir } from "../src/paths.mjs";
 
 const { values } = parseArgs({ options: { report: { type: "string" }, only: { type: "string" }, file: { type: "string" } } });
 if (!values.report || !values.only || !values.file) {
   console.error("usage: node scripts/pull-the-plug.mjs --report <stryker.json> --only k1,k2 --file src/lib/x.js");
   process.exit(2);
 }
+// Checked before they reach git or the CLI: mutant keys are 10 hex digits, the file is a
+// plain relative path inside the target, and the report lives inside this project.
+if (!/^[0-9a-f]{10}(,[0-9a-f]{10})*$/.test(values.only)) throw new Error("--only takes mutant keys: 10 hex digits, comma separated");
+if (!/^[\w.][\w./-]*$/.test(values.file)) throw new Error("--file must be a plain relative path");
+insideDir(values.file, config.targetDir);
+const report = insideDir(values.report);
 const cli = join(config.root, "src", "cli.mjs");
 const say = (m) => console.log(`[plug ${new Date().toISOString().slice(11, 19)}] ${m}`);
 const dirty = () => spawnSync("git", ["diff", "--quiet", "--", values.file], { cwd: config.targetDir }).status !== 0;
@@ -25,7 +32,7 @@ const events = (path) => readFileSync(path, "utf8").trim().split("\n").map((l) =
 if (dirty()) throw new Error(`${values.file} already has uncommitted changes; refusing to start`);
 
 say(`starting night on ${values.only}`);
-const night = spawn(process.execPath, [cli, "start", "--report", values.report, "--only", values.only], { stdio: "inherit" });
+const night = spawn(process.execPath, [cli, "start", "--report", report, "--only", values.only], { stdio: "inherit" });
 const t0 = Date.now();
 while (!dirty()) {
   if (night.exitCode !== null) throw new Error("night finished before a mutant was ever applied; nothing to kill");
@@ -33,7 +40,7 @@ while (!dirty()) {
   await sleep(250);
 }
 say(`mutant is live in ${values.file}: killing the night (pid ${night.pid}) and everything under it`);
-spawnSync("taskkill", ["/pid", String(night.pid), "/T", "/F"], { stdio: "ignore" });
+spawnSync(TASKKILL, ["/pid", String(night.pid), "/T", "/F"], { stdio: "ignore" });
 await new Promise((r) => (night.exitCode !== null ? r() : night.once("exit", r)));
 const leftDirty = dirty();
 say(`killed. source file left mutated: ${leftDirty}`);

@@ -5,9 +5,10 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { config } from "../src/config.mjs";
+import { insideDir } from "../src/paths.mjs";
 import { childEnv, run } from "../src/proc.mjs";
 
-const brief = process.argv[2];
+const brief = process.argv[2] && insideDir(process.argv[2], join(config.root, "briefs"));
 if (!brief) { console.error("usage: node scripts/tirion-build.mjs <brief.md>"); process.exit(2); }
 
 const timeoutS = 1500;
