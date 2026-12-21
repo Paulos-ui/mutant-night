@@ -4,12 +4,14 @@
 // Passes only if the resumed night finishes, the source file ends clean, and no
 // mutant that was already finished ran again.
 import { spawn, spawnSync } from "node:child_process";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, rmSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { config } from "../src/config.mjs";
 import { survivorsFrom } from "../src/mutants.mjs";
-import { TASKKILL, insideDir } from "../src/paths.mjs";
+import { writeJsonAtomic } from "../src/ledger.mjs";
+import { GIT, TASKKILL, insideDir } from "../src/paths.mjs";
+import { checkpointPath, planPath } from "../src/plan.mjs";
 
 const { values } = parseArgs({ options: { report: { type: "string" }, only: { type: "string" } } });
 if (!values.report || !values.only) {
@@ -28,7 +30,7 @@ const only = picked.map((s) => s.key).join(",");
 const sourceFile = files[0];
 const cli = join(config.root, "src", "cli.mjs");
 const say = (m) => console.log(`[plug ${new Date().toISOString().slice(11, 19)}] ${m}`);
-const dirty = () => spawnSync("git", ["diff", "--quiet", "--", sourceFile], { cwd: config.targetDir }).status !== 0;
+const dirty = () => spawnSync(GIT, ["diff", "--quiet", "--", sourceFile], { cwd: config.targetDir }).status !== 0;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const latestLog = () => readdirSync(config.runsDir).filter((f) => f.endsWith(".jsonl"))
   .map((f) => join(config.runsDir, f)).sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)[0];
@@ -37,7 +39,11 @@ const events = (path) => readFileSync(path, "utf8").trim().split("\n").map((l) =
 if (dirty()) throw new Error(`${sourceFile} already has uncommitted changes; refusing to start`);
 
 say(`starting night on ${only}`);
-const night = spawn(process.execPath, [cli, "start", "--report", report, "--only", only], { stdio: "inherit" });
+// Plan the night exactly as `start` would, then run it with `resume`, so the child's
+// command line holds only fixed words and nothing that came from this script's arguments.
+writeJsonAtomic(planPath(), { runId: new Date().toISOString().replace(/[:.]/g, "-"), report, keys: picked.map((s) => s.key), publish: false, createdAt: new Date().toISOString() });
+rmSync(checkpointPath(), { force: true });
+const night = spawn(process.execPath, [cli, "resume"], { stdio: "inherit" });
 const t0 = Date.now();
 while (!dirty()) {
   if (night.exitCode !== null) throw new Error("night finished before a mutant was ever applied; nothing to kill");

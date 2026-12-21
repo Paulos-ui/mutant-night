@@ -15,5 +15,8 @@ export function insideDir(p, base = config.root) {
   return full;
 }
 
+/** Git by full path (override with MN_GIT), for the same reason. */
+export const GIT = process.env.MN_GIT ?? resolve(process.env.ProgramFiles ?? "C:\\Program Files", "Git", "cmd", "git.exe");
+
 /** Windows' own taskkill, by full path, so a lookalike earlier on PATH is never run. */
 export const TASKKILL = resolve(process.env.SystemRoot ?? "C:\\Windows", "System32", "taskkill.exe");
