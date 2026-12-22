@@ -108,3 +108,10 @@ Chosen over Hotspot Court (security hotspot courtroom) and Day One (runs the set
 - Babel compile cache turned back on for the Warden's test runs. It keys on mtime, and writing or restoring a mutant changes the mtime, so it can't serve stale code. With the cache off, one check ran past 10 minutes and was cut off; with it on, the same check (three test runs) took 251 s. Earlier checks took 50-195 s, so free memory matters at least as much as the cache.
 - Errors inside a mutant step are now written to the run log (`mutant.error`, with stack) and printed. Before, a failed step only showed as "workflow failed".
 - Memory is the real constraint: with <1 GB free, Node start-up alone takes ~3 minutes. Before the 6-hour run, close everything else.
+
+## 2026-12-22: One broken mutant no longer ends the night
+- Before: any exception in a mutant step failed the Omega workflow. A leftover git lock stopped a run this way on 2026-12-21.
+- Now each mutant gets three tries. If it still fails it is set aside with the error, keeps its stage in the ledger, and shows under "Needs you" in the report. The night moves on.
+- Pauses grow with the number of failures in a row across the night: 30 s, 5, 15, 30 and 60 min. If different mutants keep failing, the cause is the network or the machine, so the night waits instead of using up the list. When the pauses run out it stops, and `resume` starts at that mutant.
+- A Tirion run that used no tokens, wrote nothing and didn't time out never reached the model. It counts as an error to retry, not as one of the mutant's two attempts.
+- A failed push can be retried: the proven test is read back from its local branch if switching branches took it off disk.

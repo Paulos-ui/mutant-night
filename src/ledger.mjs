@@ -32,6 +32,16 @@ export function saveMutant(rec) {
   return rec;
 }
 
+/**
+ * Note that a mutant was left behind after repeated errors. Its status stays where it was,
+ * so a later night picks it up from the same stage; the report lists it under "Needs you".
+ */
+export function setAside(s, err) {
+  const rec = loadMutant(s);
+  rec.failure = { at: new Date().toISOString(), message: String(err?.message ?? err).slice(0, 1000) };
+  return saveMutant(rec);
+}
+
 /** Append-only event log for one night, kept in runs/ as the record of what the agents did. */
 export function runLog(runId) {
   const path = join(config.runsDir, `${runId}.jsonl`);
