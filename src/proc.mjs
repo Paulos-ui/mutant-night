@@ -1,4 +1,5 @@
 import { spawn, spawnSync } from "node:child_process";
+import { TASKKILL } from "./paths.mjs";
 
 // Variables a parent tool may have set that would send Tirion's or npm's requests
 // somewhere other than the real service. Children never inherit them.
@@ -12,7 +13,7 @@ export function childEnv(extra = {}) {
 
 function killTree(child) {
   if (child.exitCode !== null) return;
-  if (process.platform === "win32") spawnSync("taskkill", ["/pid", String(child.pid), "/T", "/F"], { stdio: "ignore" });
+  if (process.platform === "win32") spawnSync(TASKKILL, ["/pid", String(child.pid), "/T", "/F"], { stdio: "ignore" });
   else child.kill("SIGKILL");
 }
 

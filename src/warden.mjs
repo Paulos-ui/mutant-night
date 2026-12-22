@@ -86,7 +86,7 @@ export async function verify(s, testFile) {
 
   const suite = await runTests(["--recursive", ...config.suiteSpecs, testFile]);
   checks.suitePasses = suite.code === 0;
-  checks.suiteSummary = (suite.stdout.match(/\d+ passing[^\n]*/) ?? [""])[0].trim();
+  checks.suiteSummary = (suite.stdout.split("\n").find((l) => l.includes(" passing")) ?? "").trim();
   if (!checks.suitePasses) return reject(`the full suite fails with the new test:\n${tail(suite.stdout + suite.stderr, 12)}`);
 
   return { verdict: "killed", reason: "passes on the original, fails on the mutant, full suite green", checks };

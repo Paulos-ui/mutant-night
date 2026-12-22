@@ -1,14 +1,12 @@
-import { join } from "node:path";
 import {
   AgentWorkflowRunner, OmegaRuntime, ProviderRegistry, ToolRegistry,
   defineWorkflow, inputStep, outputStep, tool, toolStep,
 } from "@future-agi/omega-core";
 import { scriptedModel } from "@future-agi/omega-core/testing";
-import { config } from "./config.mjs";
-import { readJson, writeJsonAtomic } from "./ledger.mjs";
+import { writeJsonAtomic } from "./ledger.mjs";
+import { checkpointPath } from "./plan.mjs";
 
-export const planPath = () => join(config.stateDir, "run.json");
-export const checkpointPath = () => join(config.stateDir, "checkpoint.json");
+export { checkpointPath, loadCheckpoint, loadPlan, planPath } from "./plan.mjs";
 
 /** One tool step per mutant. Step ids come from mutant keys, so a resumed run rebuilds the identical graph. */
 export function nightWorkflow(keys) {
@@ -49,5 +47,3 @@ export function nightRunner(handle) {
   });
 }
 
-export const loadPlan = () => readJson(planPath(), null);
-export const loadCheckpoint = () => readJson(checkpointPath(), null);
