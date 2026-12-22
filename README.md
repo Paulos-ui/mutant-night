@@ -115,3 +115,5 @@ By [Paulos-ui](https://github.com/Paulos-ui).
 ## License
 
 MIT
+
+AI tools used besides Tirion: Claude Code, for planning, code and docs.
