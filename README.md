@@ -110,6 +110,8 @@ npm test
 - [Tirion](https://github.com/tirioncode) and [SonarQube Cloud](https://sonarcloud.io) by Sonar
 - Mutation-guided test generation follows the idea of Meta's ACH work ("Mutation-Guided LLM-based Test Generation at Meta", 2025).
 
+AI tools used besides Tirion: Claude Code, for planning, code and docs.
+
 By [Paulos-ui](https://github.com/Paulos-ui).
 
 ## License

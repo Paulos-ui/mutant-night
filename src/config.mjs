@@ -27,7 +27,7 @@ export const config = Object.freeze({
   smithAttempts: Number(env.MN_SMITH_ATTEMPTS ?? 2),
 
   // Test command for the target, split into argv. validator.js uses mocha with Babel.
-  testCmd: (env.MN_TEST_CMD ?? "node node_modules/mocha/bin/mocha.js --require @babel/register --reporter dot").split(" "),
+  testCmd: (env.MN_TEST_CMD ?? "node node_modules/mocha/bin/mocha.js --require @babel/register --reporter dot --timeout 20000").split(" "),
   testTimeoutMs: Number(env.MN_TEST_TIMEOUT_MS ?? 600_000),
   // Spec files the full-suite check runs (the minified-bundle test is left out; it never sees src changes).
   suiteSpecs: (env.MN_SUITE_SPECS ?? "test/validators.test.js test/sanitizers.test.js test/util.test.js test/exports.test.js test/validators").split(" "),
