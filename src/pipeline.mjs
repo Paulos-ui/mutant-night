@@ -29,6 +29,8 @@ function prBody(s, rec) {
   ].join("\n");
 }
 
+export const neverReachedModel = (out) => !out.ok && !out.wroteTest && !out.timedOut && !out.tokens.input && !out.usd;
+
 /**
  * Take one surviving mutant as far as it can go. Every stage reads and writes the
  * ledger first, so calling this again after a crash resumes instead of repeating work.
@@ -43,6 +45,7 @@ export async function handleMutant(s, { publish: doPublish, log }) {
   }
   // A test proven in an earlier local-only run can go straight to publishing.
   if (rec.status === "verified-local") rec.status = "verified";
+  delete rec.failure;
   log.event("mutant.start", { key: s.key, file: s.file, line: s.start.line, mutator: s.mutator, status: rec.status });
   const testFile = testFileFor(s);
 
@@ -58,6 +61,9 @@ export async function handleMutant(s, { publish: doPublish, log }) {
       }
       log.event("smith.start", { key: s.key, attempt: rec.attempts.length + 1 });
       const out = await smith(s, { previous: rec.verify?.reason });
+      // No tokens, no test and no timeout: Tirion never reached the model (no network, no
+      // credit, not installed). That says nothing about the mutant, so don't spend an attempt.
+      if (neverReachedModel(out)) throw new Error(`Tirion never reached the model: ${out.error ?? `exit code ${out.exitCode}`}`);
       rec.attempts.push({ at: new Date().toISOString(), ...out });
       rec.costUsd = +(rec.costUsd + out.usd).toFixed(6);
       saveMutant(rec);

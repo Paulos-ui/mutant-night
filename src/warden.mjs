@@ -1,5 +1,5 @@
-import { existsSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { config } from "./config.mjs";
 import { applyMutant, branchFor } from "./mutants.mjs";
 import { childEnv, run, tail } from "./proc.mjs";
@@ -31,6 +31,17 @@ function runTests(specs) {
 export async function restoreSource(s) {
   clearStaleGitLock();
   await mustGit("checkout", "--", s.file);
+}
+
+/** Best-effort clean-up after an error: nothing staged, no mutant in the source. Never throws. */
+export async function recoverTarget(s) {
+  try {
+    clearStaleGitLock();
+    await git("reset", "-q");
+    await restoreSource(s);
+  } catch (err) {
+    console.error(`could not clean the target yet: ${err.message}`);
+  }
 }
 
 /**
@@ -93,6 +104,18 @@ export async function verify(s, testFile) {
 }
 
 /**
+ * The proven test. If an earlier try committed it but failed to push, switching back took
+ * the file out of the working tree, so it is read from that local branch instead.
+ */
+export async function testContent(branch, testFile) {
+  const path = join(T(), testFile);
+  if (existsSync(path)) return readFileSync(path);
+  const r = await git("show", `${branch}:${testFile}`);
+  if (r.code !== 0) throw new Error(`the proven test ${testFile} is neither on disk nor on ${branch}`);
+  return r.stdout;
+}
+
+/**
  * Commit the test on its own branch, push it to the fork and open a PR.
  * Safe to repeat: an existing branch or PR is reused, never duplicated.
  */
@@ -103,11 +126,12 @@ export async function publish(s, testFile, { title, body }) {
   const found = existing.code === 0 ? JSON.parse(existing.stdout || "[]")[0] : undefined;
   if (found) return { branch, pr: found.number, url: found.url, reused: true };
 
-  const content = readFileSync(join(T(), testFile));
+  const content = await testContent(branch, testFile);
   const startRef = (await mustGit("rev-parse", "--abbrev-ref", "HEAD"));
   try {
     await mustGit("fetch", "--depth", "1", "origin", base);
     await mustGit("switch", "-C", branch, "FETCH_HEAD");
+    mkdirSync(dirname(join(T(), testFile)), { recursive: true });
     writeFileSync(join(T(), testFile), content);
     await mustGit("add", "--", testFile);
     await mustGit("-c", "user.name=Mutant Night", "-c", "user.email=mutant-night@users.noreply.github.com", "commit", "-m", title, "-m", `Kills surviving mutant ${s.key} in ${s.file}:${s.start.line}.`);

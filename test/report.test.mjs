@@ -104,3 +104,9 @@ test("a failed gate is the reason shown, not the Warden's earlier success", () =
   assert.equal(html.includes("full suite green"), false);
   assert.ok(html.includes("PR #9"));
 });
+
+test("a mutant set aside after errors needs a person, whatever stage it reached", () => {
+  const m = buildReport({ plan, mutants: [mut("verified", 1, { failure: { message: "push <refused>" } })], events: [] });
+  assert.equal(m.counts.needsYou, 1);
+  assert.ok(renderReport(m).includes("stopped by an error: push &lt;refused&gt;"));
+});

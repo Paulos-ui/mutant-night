@@ -2,7 +2,7 @@
 import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { loadMutant, runLog, writeJsonAtomic } from "./ledger.mjs";
+import { loadMutant, runLog, setAside, writeJsonAtomic } from "./ledger.mjs";
 import { insideDir } from "./paths.mjs";
 import { survivorsFrom } from "./mutants.mjs";
 import { buildReport, renderReport } from "./report.mjs";
@@ -55,14 +55,15 @@ async function runNight(plan, checkpoint) {
   // Loaded only to run a night: Omega takes minutes to load on a low-memory machine.
   const { handleMutant } = await import("./pipeline.mjs");
   const { nightRunner, nightWorkflow } = await import("./workflow.mjs");
+  const { keepGoing } = await import("./resilience.mjs");
+  const { recoverTarget } = await import("./warden.mjs");
   const byKey = new Map(survivorsFor(plan).map((s) => [s.key, s]));
   const log = runLog(plan.runId);
   log.event(checkpoint ? "night.resume" : "night.start", { mutants: plan.keys.length, publish: plan.publish, from: checkpoint?.completedNodeIds?.length ?? 0 });
-  const runner = nightRunner((key) => handleMutant(byKey.get(key), { publish: plan.publish, log }).catch((err) => {
-    // Omega records the failure, but keep the cause in the night's own log and on screen.
-    log.event("mutant.error", { key, error: String(err?.stack ?? err).slice(0, 2000) });
-    console.error(`mutant ${key} failed: ${err?.message ?? err}`);
-    throw err;
+  const runner = nightRunner(keepGoing((key) => handleMutant(byKey.get(key), { publish: plan.publish, log }), {
+    log,
+    recover: (key) => recoverTarget(byKey.get(key)),
+    setAside: (key, err) => setAside(byKey.get(key), err),
   }));
   const wf = nightWorkflow(plan.keys);
   const input = { runId: plan.runId };

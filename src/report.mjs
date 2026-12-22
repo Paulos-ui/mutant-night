@@ -3,7 +3,8 @@
 const KILLED = new Set(["done", "published", "verified", "verified-local"]);
 const NEEDS_YOU = new Set(["gate-failed", "needs-human"]);
 
-function bucketOf(status) {
+function bucketOf({ status, failure }) {
+  if (failure) return "needsYou";
   if (KILLED.has(status)) return "killed";
   if (status === "equivalent") return "equivalent";
   if (NEEDS_YOU.has(status)) return "needsYou";
@@ -33,7 +34,7 @@ export function buildReport({ plan, mutants, events }) {
   let costUnknown = 0;
   for (const m of mutants) {
     const record = m.record ?? {};
-    groups[bucketOf(record.status)].push({ survivor: m.survivor, record });
+    groups[bucketOf(record)].push({ survivor: m.survivor, record });
     costUsd += record.costUsd ?? 0;
     for (const a of record.attempts ?? []) if (!(a?.usd > 0)) costUnknown++;
   }
@@ -160,7 +161,7 @@ function killedBody(r) {
 
 function needsBody(r) {
   // A gate-failed mutant passed the Warden, so verify.reason would describe a success.
-  const reason = r.status === "gate-failed" ? `SonarQube gate ${r.gate?.status ?? "status not recorded"}` : r.verify?.reason || "no reason recorded";
+  const reason = r.failure ? `stopped by an error: ${r.failure.message}` : r.status === "gate-failed" ? `SonarQube gate ${r.gate?.status ?? "status not recorded"}` : r.verify?.reason || "no reason recorded";
   return `<p class="reason">Reason: ${esc(reason)}</p>${r.pr ? `\n<p class="pr">${prText(r)}</p>` : ""}`;
 }
 
