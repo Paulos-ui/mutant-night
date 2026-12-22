@@ -115,3 +115,6 @@ Chosen over Hotspot Court (security hotspot courtroom) and Day One (runs the set
 - Pauses grow with the number of failures in a row across the night: 30 s, 5, 15, 30 and 60 min. If different mutants keep failing, the cause is the network or the machine, so the night waits instead of using up the list. When the pauses run out it stops, and `resume` starts at that mutant.
 - A Tirion run that used no tokens, wrote nothing and didn't time out never reached the model. It counts as an error to retry, not as one of the mutant's two attempts.
 - A failed push can be retried: the proven test is read back from its local branch if switching branches took it off disk.
+
+## 2026-12-22: Longer time limit per test
+- A busy PC made one of validator.js's own tests pass its 2 s limit, so the Warden rejected a new test that had nothing to do with it. The Warden now runs mocha with `--timeout 20000`. A test that hangs still fails.
