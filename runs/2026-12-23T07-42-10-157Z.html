@@ -1,0 +1,1531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning report, 2026-12-23T07-42-10-157Z</title>
+<style>
+:root {
+  --paper: #f3f1ea; --ink: #1c2321; --faded: #5b635f; --rule: #c9c5b8; --struck: #a3281f; --proven: #22613f;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); }
+body { margin: 0; font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+h1 { font: 700 clamp(2rem, 6vw, 3.4rem)/1.08 Georgia, "Times New Roman", serif; margin: 0.5rem 0 1rem; overflow-wrap: break-word; }
+h2 { font: 400 1.35rem/1.3 Georgia, "Times New Roman", serif; margin: 2.5rem 0 0.5rem; }
+.facts { color: var(--faded); margin: 0; }
+.entry { display: block; border-top: 1px solid var(--rule); padding: 0.9rem 0; }
+.margin { margin: 0 0 0.25rem; color: var(--faded); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 0.85rem; }
+.body > p { margin: 0.3rem 0; }
+.checks { margin: 0.3rem 0; padding-left: 1.25rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 0.9em; white-space: pre-wrap; overflow-wrap: anywhere; }
+del { color: var(--struck); }
+ins { color: var(--ink); text-decoration: underline; }
+.passed { color: var(--proven); font-weight: 600; }
+.empty { color: var(--faded); }
+a { color: var(--ink); }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (min-width: 60rem) {
+  main { max-width: 56rem; }
+  .entry { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; }
+  .margin { margin: 0; padding-top: 0.2rem; }
+}
+@media print {
+  html, body { background: #fff; }
+  a { color: #000; }
+  .entry, h2 { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>The night stopped early. 46 of 147 survivors are dead. 6 need you. 84 mutants are still pending.</h1>
+<p class="facts">started 2026-12-23 07:44 UTC &middot; worked 6 h 21 min &middot; 3 resumes &middot; cost $0.2530 &middot; cost not recorded for 1 attempt</p>
+</header>
+<section aria-labelledby="needs-you">
+<h2 id="needs-you">Needs you</h2>
+<article class="entry">
+<p class="margin">line 54</p>
+<div class="body">
+<p class="where"><code>src/lib/isDate.js</code></p>
+<p class="change"><del><code>fullYear.startsWith(&#39;-&#39;)</code></del> <ins><code>false</code></ins></p>
+<p class="reason">Reason: the new test still passes when the mutation is applied, so it does not detect it</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 54</p>
+<div class="body">
+<p class="where"><code>src/lib/isDate.js</code></p>
+<p class="change"><del><code>fullYear.startsWith(&#39;-&#39;)</code></del> <ins><code>fullYear.endsWith(&#39;-&#39;)</code></ins></p>
+<p class="reason">Reason: the new test still passes when the mutation is applied, so it does not detect it</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 54</p>
+<div class="body">
+<p class="where"><code>src/lib/isDate.js</code></p>
+<p class="change"><del><code>{
+      return false; // Hyphen before year is not allowed
+    }</code></del> <ins><code>{}</code></ins></p>
+<p class="reason">Reason: the new test still passes when the mutation is applied, so it does not detect it</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 61</p>
+<div class="body">
+<p class="where"><code>src/lib/isDate.js</code></p>
+<p class="change"><del><code>{
+        return false;
+      }</code></del> <ins><code>{}</code></ins></p>
+<p class="reason">Reason: the new test still passes when the mutation is applied, so it does not detect it</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 115</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>after_colon.slice(0, 2)</code></del> <ins><code>after_colon</code></ins></p>
+<p class="reason">Reason: the new test still passes when the mutation is applied, so it does not detect it</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 201</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>{
+    return true;
+  }</code></del> <ins><code>{}</code></ins></p>
+<p class="reason">Reason: the new test fails on the original code:
+      at forEach (test\/testFunctions.js:41:15)
+      at Array.forEach (&lt;anonymous&gt;)
+      at test (test\/testFunctions.js:32:19)
+      at Context.&lt;anonymous&gt; (test\mutants\/isURL.10bba8cbc7.test.js:5:9)
+      at processImmediate (node:internal/timers:574:21)
+
+
+
+(node:18028) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/MY%20PC/Desktop/mutant-night/targets/validator/test/mutants/isURL.10bba8cbc7.test.js is not specified and it doesn&#39;t parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add &quot;type&quot;: &quot;module&quot; to \\?\C:\Users\MY PC\Desktop\mutant-night\targets\validator\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)</p>
+</div>
+</article>
+</section>
+<section aria-labelledby="killed">
+<h2 id="killed">Killed</h2>
+<article class="entry">
+<p class="margin">line 23</p>
+<div class="body">
+<p class="where"><code>src/lib/isCurrency.js</code></p>
+<p class="change"><del><code>options.negative_sign_before_digits</code></del> <ins><code>true</code></ins></p>
+<p class="input">Killing input: <code>&quot;-$10&quot; (default options): original accepts it and the mutant rejects it; &quot;$-10&quot; is rejected by the original and accepted by the mutant</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (611ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/17">PR #17</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 33</p>
+<div class="body">
+<p class="where"><code>src/lib/isCurrency.js</code></p>
+<p class="change"><del><code>options.allow_space_after_digits</code></del> <ins><code>true</code></ins></p>
+<p class="input">Killing input: <code>isCurrency(&#39;1 $&#39;, { symbol_after_digits: true })</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (258ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/18">PR #18</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 72</p>
+<div class="body">
+<p class="where"><code>src/lib/isCurrency.js</code></p>
+<p class="change"><del><code>false</code></del> <ins><code>true</code></ins></p>
+<p class="input">Killing input: <code>isCurrency(&#39;10 €&#39;, { symbol: &#39;€&#39;, symbol_after_digits: true }) — original returns false; mutated default allow_space_after_digits=true makes the optional &#39; (?!$)&#39; group match the space before the symbol, so it returns true.</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (486ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/19">PR #19</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 10</p>
+<div class="body">
+<p class="where"><code>src/lib/isDate.js</code></p>
+<p class="change"><del><code>/(^(y{4}|y{2})[.\/-](m{1,2})[.\/-](d{1,2})$)|(^(m{1,2})[.\/-](d{1,2})[.\/-]((y{4}|y{2})$))|(^(d{1,2})[.\/-](m{1,2})[.\/-]((y{4}|y{2})$))/gi</code></del> <ins><code>/((y{4}|y{2})[.\/-](m{1,2})[.\/-](d{1,2})$)|(^(m{1,2})[.\/-](d{1,2})[.\/-]((y{4}|y{2})$))|(^(d{1,2})[.\/-](m{1,2})[.\/-]((y{4}|y{2})$))/gi</code></ins></p>
+<p class="input">Killing input: <code>isDate(&#39;x/2020/01/01&#39;, { format: &#39;x/yyyy/mm/dd&#39; }) must return false</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (468ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/20">PR #20</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 10</p>
+<div class="body">
+<p class="where"><code>src/lib/isDate.js</code></p>
+<p class="change"><del><code>/(^(y{4}|y{2})[.\/-](m{1,2})[.\/-](d{1,2})$)|(^(m{1,2})[.\/-](d{1,2})[.\/-]((y{4}|y{2})$))|(^(d{1,2})[.\/-](m{1,2})[.\/-]((y{4}|y{2})$))/gi</code></del> <ins><code>/(^(y{4}|y{2})[.\/-](m{1,2})[.\/-](d{1,2}))|(^(m{1,2})[.\/-](d{1,2})[.\/-]((y{4}|y{2})$))|(^(d{1,2})[.\/-](m{1,2})[.\/-]((y{4}|y{2})$))/gi</code></ins></p>
+<p class="input">No killing input recorded.</p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (1s))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/21">PR #21</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 10</p>
+<div class="body">
+<p class="where"><code>src/lib/isDate.js</code></p>
+<p class="change"><del><code>/(^(y{4}|y{2})[.\/-](m{1,2})[.\/-](d{1,2})$)|(^(m{1,2})[.\/-](d{1,2})[.\/-]((y{4}|y{2})$))|(^(d{1,2})[.\/-](m{1,2})[.\/-]((y{4}|y{2})$))/gi</code></del> <ins><code>/(^(y{4}|y{2})[.\/-](m{1,2})[.\/-](d{1,2})$)|((m{1,2})[.\/-](d{1,2})[.\/-]((y{4}|y{2})$))|(^(d{1,2})[.\/-](m{1,2})[.\/-]((y{4}|y{2})$))/gi</code></ins></p>
+<p class="input">Killing input: <code>validator.isDate(&#39;ab-12-25-2020&#39;, { format: &#39;xx-mm-dd-yyyy&#39; }) (expected false)</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (292ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/22">PR #22</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 10</p>
+<div class="body">
+<p class="where"><code>src/lib/isDate.js</code></p>
+<p class="change"><del><code>/(^(y{4}|y{2})[.\/-](m{1,2})[.\/-](d{1,2})$)|(^(m{1,2})[.\/-](d{1,2})[.\/-]((y{4}|y{2})$))|(^(d{1,2})[.\/-](m{1,2})[.\/-]((y{4}|y{2})$))/gi</code></del> <ins><code>/(^(y{4}|y{2})[.\/-](m{1,2})[.\/-](d{1,2})$)|(^(m{1,2})[.\/-](d{1,2})[.\/-]((y{4}|y{2})))|(^(d{1,2})[.\/-](m{1,2})[.\/-]((y{4}|y{2})$))/gi</code></ins></p>
+<p class="input">Killing input: <code>validator.isDate(&#39;01/02/2020/zz&#39;, &#39;mm/dd/yyyy/zz&#39;) (format &#39;mm/dd/yyyy/zz&#39;)</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (287ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/23">PR #23</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 10</p>
+<div class="body">
+<p class="where"><code>src/lib/isDate.js</code></p>
+<p class="change"><del><code>/(^(y{4}|y{2})[.\/-](m{1,2})[.\/-](d{1,2})$)|(^(m{1,2})[.\/-](d{1,2})[.\/-]((y{4}|y{2})$))|(^(d{1,2})[.\/-](m{1,2})[.\/-]((y{4}|y{2})$))/gi</code></del> <ins><code>/(^(y{4}|y{2})[.\/-](m{1,2})[.\/-](d{1,2})$)|(^(m{1,2})[.\/-](d{1,2})[.\/-]((y{4}|y)$))|(^(d{1,2})[.\/-](m{1,2})[.\/-]((y{4}|y{2})$))/gi</code></ins></p>
+<p class="input">Killing input: <code>isDate(&#39;12/31/99&#39;, { format: &#39;MM/DD/YY&#39; }) (expected true)</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (449ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/24">PR #24</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 10</p>
+<div class="body">
+<p class="where"><code>src/lib/isDate.js</code></p>
+<p class="change"><del><code>/(^(y{4}|y{2})[.\/-](m{1,2})[.\/-](d{1,2})$)|(^(m{1,2})[.\/-](d{1,2})[.\/-]((y{4}|y{2})$))|(^(d{1,2})[.\/-](m{1,2})[.\/-]((y{4}|y{2})$))/gi</code></del> <ins><code>/(^(y{4}|y{2})[.\/-](m{1,2})[.\/-](d{1,2})$)|(^(m{1,2})[.\/-](d{1,2})[.\/-]((y{4}|y{2})$))|((d{1,2})[.\/-](m{1,2})[.\/-]((y{4}|y{2})$))/gi</code></ins></p>
+<p class="input">Killing input: <code>isDate(&#39;a/01/02/2020&#39;, &#39;a/DD/MM/YYYY&#39;) — original returns false because the format &#39;a/DD/MM/YYYY&#39; fails the anchored isValidFormat regex; the mutant drops the leading ^ on the third alternative, so the format passes and the input is accepted (true).</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (297ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/25">PR #25</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 10</p>
+<div class="body">
+<p class="where"><code>src/lib/isDate.js</code></p>
+<p class="change"><del><code>/(^(y{4}|y{2})[.\/-](m{1,2})[.\/-](d{1,2})$)|(^(m{1,2})[.\/-](d{1,2})[.\/-]((y{4}|y{2})$))|(^(d{1,2})[.\/-](m{1,2})[.\/-]((y{4}|y{2})$))/gi</code></del> <ins><code>/(^(y{4}|y{2})[.\/-](m{1,2})[.\/-](d{1,2})$)|(^(m{1,2})[.\/-](d{1,2})[.\/-]((y{4}|y{2})$))|(^(d{1,2})[.\/-](m{1,2})[.\/-]((y{4}|y{2})))/gi</code></ins></p>
+<p class="input">Killing input: <code>validator.isDate(&#39;01/02/+002020&#39;, &#39;DD/MM/YYYYxyz&#39;) — original returns false (format rejected by the end-anchored third alternative); mutated returns true because the unanchored alternative accepts the format, and the year word &#39;+002020&#39; parses as the expanded ISO year 2020 with day 1.</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (321 passing (468ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/26">PR #26</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 31</p>
+<div class="body">
+<p class="where"><code>src/lib/isDate.js</code></p>
+<p class="change"><del><code>options.strictMode &amp;&amp; input.length !== options.format.length</code></del> <ins><code>false</code></ins></p>
+<p class="input">Killing input: <code>input &#39;2020/01/01&#39; with options { format: [&#39;YYYY/MM/DD&#39;], strictMode: true }</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (412ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/27">PR #27</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 33</p>
+<div class="body">
+<p class="where"><code>src/lib/isDate.js</code></p>
+<p class="change"><del><code>options.format.indexOf(delimiter) !== -1</code></del> <ins><code>true</code></ins></p>
+<p class="input">Killing input: <code>validator.isDate(&#39;2020-01-02&#39;, { format: &#39;YYYY-MM-DD&#39; }) — original returns true; with the mutant, formatDelimiter becomes &#39;/&#39; (first delimiter), so the format splits into one word and zip yields an undefined format word, returning false.</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (253ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/28">PR #28</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 67</p>
+<div class="body">
+<p class="where"><code>src/lib/isDate.js</code></p>
+<p class="change"><del><code>parsedYear &lt; currentYearLastTwoDigits</code></del> <ins><code>false</code></ins></p>
+<p class="input">Killing input: <code>&#39;00/02/29&#39; with format &#39;YY/MM/DD&#39;</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (534ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/29">PR #29</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 67</p>
+<div class="body">
+<p class="where"><code>src/lib/isDate.js</code></p>
+<p class="change"><del><code>parsedYear &lt; currentYearLastTwoDigits</code></del> <ins><code>parsedYear &lt;= currentYearLastTwoDigits</code></ins></p>
+<p class="input">Killing input: <code>isDate(&#39;00/02/29&#39;, &#39;YY/MM/DD&#39;) with the global Date pinned to the year 2000</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (271ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/30">PR #30</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 67</p>
+<div class="body">
+<p class="where"><code>src/lib/isDate.js</code></p>
+<p class="change"><del><code>parsedYear &lt; currentYearLastTwoDigits</code></del> <ins><code>parsedYear &gt;= currentYearLastTwoDigits</code></ins></p>
+<p class="input">Killing input: <code>isDate(&#39;00/02/29&#39;, &#39;YY/MM/DD&#39;) with the system clock pinned to 2000 (current year % 100 = 0)</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (233ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/31">PR #31</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 10</p>
+<div class="body">
+<p class="where"><code>src/lib/isFQDN.js</code></p>
+<p class="change"><del><code>false</code></del> <ins><code>true</code></ins></p>
+<p class="input">Killing input: <code>&#39;a&#39;.repeat(64) + &#39;.com&#39; (a 64-character first label) called as isFQDN(input) with default options</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (284ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/32">PR #32</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 18</p>
+<div class="body">
+<p class="where"><code>src/lib/isFQDN.js</code></p>
+<p class="change"><del><code>str[str.length - 1] === &#39;.&#39;</code></del> <ins><code>true</code></ins></p>
+<p class="input">Killing input: <code>isFQDN(&#39;a.bc&#39;, { allow_trailing_dot: true }) must return true. Under the mutant the last character is stripped unconditionally, giving &#39;a.b&#39;, whose 1-character TLD fails validation, so it returns false.</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (252ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/33">PR #33</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 23</p>
+<div class="body">
+<p class="where"><code>src/lib/isFQDN.js</code></p>
+<p class="change"><del><code>str.indexOf(&#39;*.&#39;) === 0</code></del> <ins><code>true</code></ins></p>
+<p class="input">Killing input: <code>isFQDN(&#39;a.com&#39;, { allow_wildcard: true }) — original returns true; mutated code unconditionally strips the first two characters, leaving &#39;com&#39;, which has no TLD and returns false.</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (573ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/34">PR #34</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 23</p>
+<div class="body">
+<p class="where"><code>src/lib/isFQDN.js</code></p>
+<p class="change"><del><code>&#39;*.&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="input">Killing input: <code>&#39;a.com&#39; with options { allow_wildcard: true }</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (321 passing (349ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/35">PR #35</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 36</p>
+<div class="body">
+<p class="where"><code>src/lib/isFQDN.js</code></p>
+<p class="change"><del><code>/^([a-z\u00A1-\u00A8\u00AA-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]{2,}|xn[a-z0-9-]{2,})$/i</code></del> <ins><code>/([a-z\u00A1-\u00A8\u00AA-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]{2,}|xn[a-z0-9-]{2,})$/i</code></ins></p>
+<p class="input">Killing input: <code>isFQDN(&#39;example.1com&#39;) with default options</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (310ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/36">PR #36</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 47</p>
+<div class="body">
+<p class="where"><code>src/lib/isFQDN.js</code></p>
+<p class="change"><del><code>/^\d+$/</code></del> <ins><code>/\d+$/</code></ins></p>
+<p class="input">Killing input: <code>isFQDN(&#39;example.xn12&#39;) with default options (expected true; the mutant&#39;s /\d+$/ matches the trailing &#39;12&#39; and returns false). A second killer is isFQDN(&#39;example.com1&#39;, {require_tld: false}), which the original accepts and the mutant rejects.</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (321 passing (594ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/37">PR #37</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 47</p>
+<div class="body">
+<p class="where"><code>src/lib/isFQDN.js</code></p>
+<p class="change"><del><code>/^\d+$/</code></del> <ins><code>/^\d+/</code></ins></p>
+<p class="input">Killing input: <code>isFQDN(&quot;example.1a&quot;, { require_tld: false }) — original returns true because &quot;1a&quot; is not all digits; the mutated /^\d+/ matches the leading digit and returns false.</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (282ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/38">PR #38</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 54</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>/^\[([^\]]+)\](?::([0-9]+))?$/</code></del> <ins><code>/\[([^\]]+)\](?::([0-9]+))?$/</code></ins></p>
+<p class="input">Killing input: <code>http://foo[::1]</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (389ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/39">PR #39</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 54</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>/^\[([^\]]+)\](?::([0-9]+))?$/</code></del> <ins><code>/^\[([^\]]+)\](?::([0-9]+))?/</code></ins></p>
+<p class="input">Killing input: <code>http://[::1]x</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (456ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/40">PR #40</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 90</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>/^([a-z][a-z0-9+\-.]*):/i</code></del> <ins><code>/([a-z][a-z0-9+\-.]*):/i</code></ins></p>
+<p class="input">Killing input: <code>//[::a:b]:80 with options { allow_protocol_relative_urls: true }</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (701ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/41">PR #41</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 119</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>first_slash_position === -1</code></del> <ins><code>true</code></ins></p>
+<p class="input">Killing input: <code>example.com:8080/path@x</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (432ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/42">PR #42</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 121</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>after_colon.substring(0, first_slash_position)</code></del> <ins><code>after_colon</code></ins></p>
+<p class="input">Killing input: <code>example.com:8080/a@b.com</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (767ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/43">PR #43</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 132</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>/%[0-9a-fA-F]{2}/</code></del> <ins><code>/%[0-9a-fA-F]/</code></ins></p>
+<p class="input">Killing input: <code>user:%4@example.com</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (545ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/44">PR #44</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 154</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>/^[0-9]/</code></del> <ins><code>/[0-9]/</code></ins></p>
+<p class="input">Killing input: <code>http:abc1.com</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (412ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/45">PR #45</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 201</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>url === &#39;&#39; &amp;&amp; !options.require_host</code></del> <ins><code>false</code></ins></p>
+<p class="input">Killing input: <code>&#39;/path&#39; with options { require_host: false, require_port: true }</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (472ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/46">PR #46</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 201</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>url === &#39;&#39;</code></del> <ins><code>true</code></ins></p>
+<p class="input">Killing input: <code>isURL(&#39;http://-foo.com&#39;, { require_host: false }) — original returns false (host &quot;-foo.com&quot; is not a valid FQDN); mutated line 201 becomes `if (true &amp;&amp; !options.require_host)`, which returns true for any input reaching that point.</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (321 passing (492ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/47">PR #47</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 201</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>url === &#39;&#39;</code></del> <ins><code>url !== &#39;&#39;</code></ins></p>
+<p class="input">Killing input: <code>isURL(&#39;http://localhost&#39;, { require_host: false }) — original returns false (fails the FQDN/TLD check); the mutant&#39;s `url !== &#39;&#39;` is true for any non-empty first segment when require_host is false, so it returns true at line 201.</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (465ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/48">PR #48</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 201</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>&#39;&#39;</code></del> <ins><code>&quot;Stryker was here!&quot;</code></ins></p>
+<p class="input">Killing input: <code>&#39;/foo&#39; with options {require_host: false, host_whitelist: [&#39;example.com&#39;]}</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (364ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/49">PR #49</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 214</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>auth.indexOf(&#39;:&#39;) &gt;= 0</code></del> <ins><code>auth.indexOf(&#39;:&#39;) &gt; 0</code></ins></p>
+<p class="input">Killing input: <code>http://:a:b@example.com</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (345ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/50">PR #50</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 222</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>&#39;@&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="input">Killing input: <code>http://user@ex@ample.com</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (459ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/51">PR #51</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 228</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>&#39;&#39;</code></del> <ins><code>&quot;Stryker was here!&quot;</code></ins></p>
+<p class="input">Killing input: <code>isURL(&#39;http://[::1]/&#39;, { host_blacklist: [&#39;::1&#39;] }) — original returns false (host falls back to the IPv6 literal &#39;::1&#39;, which is blacklisted); the mutant leaves host as &#39;Stryker was here!&#39; so the blacklist check misses and it returns true.</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (285ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/52">PR #52</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 230</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>ipv6_match[2] || null</code></del> <ins><code>true</code></ins></p>
+<p class="input">Killing input: <code>http://[::1]:99999</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (248ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/53">PR #53</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 230</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>ipv6_match[2] || null</code></del> <ins><code>false</code></ins></p>
+<p class="input">Killing input: <code>http://[::1]:99999</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (321 passing (525ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/54">PR #54</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 235</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>&#39;:&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="input">Killing input: <code>http://example.com:80:90</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (484ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/55">PR #55</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 241</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>/^[0-9]+$/</code></del> <ins><code>/[0-9]+$/</code></ins></p>
+<p class="input">Killing input: <code>http://example.com:x80</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (392ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/56">PR #56</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 241</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>/^[0-9]+$/</code></del> <ins><code>/^[0-9]+/</code></ins></p>
+<p class="input">Killing input: <code>http://example.com:80abc</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (266ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/57">PR #57</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 252</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>host === &#39;&#39;</code></del> <ins><code>true</code></ins></p>
+<p class="input">Killing input: <code>http://localhost with options { require_host: false }</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (392ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/58">PR #58</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 8</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>true</code></del> <ins><code>false</code></ins></p>
+<p class="input">Killing input: <code>normalizeEmail(&#39;John.Doe@Example.com&#39;) with default options</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (710ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/59">PR #59</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 24</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>true</code></del> <ins><code>false</code></ins></p>
+<p class="input">Killing input: <code>normalizeEmail(&#39;foo+bar@outlook.com&#39;) with default options: original returns &#39;foo@outlook.com&#39;, mutated (outlookdotcom_remove_subaddress: false) returns &#39;foo+bar@outlook.com&#39;.</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (772ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/60">PR #60</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 30</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>true</code></del> <ins><code>false</code></ins></p>
+<p class="input">Killing input: <code>normalizeEmail(&#39;foo-bar@yahoo.com&#39;) with default options</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (280ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/61">PR #61</a>, SonarQube gate passed</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 42</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>true</code></del> <ins><code>false</code></ins></p>
+<p class="input">Killing input: <code>normalizeEmail(&#39;foo+bar@icloud.com&#39;) with default options: the original returns &#39;foo@icloud.com&#39; because icloud_remove_subaddress defaults to true, while the mutated default false returns &#39;foo+bar@icloud.com&#39;.</code></p>
+<ul class="checks">
+<li>Passes on the original: <span class="passed">passed</span></li>
+<li>Fails on the mutant: <span class="passed">passed</span></li>
+<li>Full suite passes: <span class="passed">passed</span> (320 passing (316ms))</li>
+</ul>
+<p class="pr"><a href="https://github.com/Paulos-ui/validator.js/pull/62">PR #62</a>, SonarQube gate passed</p>
+</div>
+</article>
+</section>
+<section aria-labelledby="equivalent">
+<h2 id="equivalent">No test can catch these</h2>
+<article class="entry">
+<p class="margin">line 6</p>
+<div class="body">
+<p class="where"><code>src/lib/isCurrency.js</code></p>
+<p class="change"><del><code>index !== 0</code></del> <ins><code>true</code></ins></p>
+<p class="reason">Why no test catches it: The mutation forces the index-0 digit to be appended again as a duplicate alternative, and a duplicate alternative in a regex union does not change what matches (the decimal group has no capture groups, so indices are unchanged). The written test pins the multi-length decimal behaviour (1.12, 1.123 valid; 1.1234, 1.1 invalid) and should pass on both the original and mutated code.</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 14</p>
+<div class="body">
+<p class="where"><code>src/lib/isDate.js</code></p>
+<p class="change"><del><code>[]</code></del> <ins><code>[&quot;Stryker was here&quot;]</code></ins></p>
+<p class="reason">Why no test catches it: The mutation prepends the string &quot;Stryker was here&quot; to zippedArr, so zip() returns one extra leading element; destructuring that string yields dateWord &#39;S&#39; and formatWord &#39;t&#39;, both of length 1, so the length check never returns false and the extra key &#39;t&#39; in dateObj is never read (only y, m and d are used), leaving every result unchanged. The added test pins the normal valid/invalid date behaviour that the mutated zip path still must preserve.</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 61</p>
+<div class="body">
+<p class="where"><code>src/lib/isDate.js</code></p>
+<p class="change"><del><code>isNaN(parsedYear)</code></del> <ins><code>false</code></ins></p>
+<p class="reason">Why no test catches it: The mutation only matters when parseInt(year) is NaN; the mutated path then builds a &#39;19&#39;+year string that V8&#39;s Date parser rejects (a number followed by a sign or garbage word is illegal in its legacy fallback), so getUTCDate() is NaN and the result stays false. I could not run the tests, so this equivalence is inferred from reading the code and is not confirmed; the test I wrote asserts the original false results for non-numeric two-digit years, which passes on the original code but would not distinguish the mutant.</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 65</p>
+<div class="body">
+<p class="where"><code>src/lib/isDate.js</code></p>
+<p class="change"><del><code>new Date().getFullYear() % 100</code></del> <ins><code>new Date().getFullYear() * 100</code></ins></p>
+<p class="reason">Why no test catches it: The mutation changes the century cutoff from (current year % 100) to (current year * 100), which turns every two-digit year into 20YY. For the YY/MM/DD format, the validity result only depends on day-of-month and leap-year status, and those match between 19YY and 20YY for all two-digit years, so the mutant is equivalent. I wrote a test with leap-day inputs (&#39;96/02/29&#39; and &#39;00/02/29&#39; valid, &#39;99/02/29&#39; and &#39;23/02/29&#39; invalid) that pins the current behaviour, but it cannot distinguish the mutant. I did not run the test, because the instructions for this task said not to run commands.</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 67</p>
+<div class="body">
+<p class="where"><code>src/lib/isDate.js</code></p>
+<p class="change"><del><code>parsedYear &lt; currentYearLastTwoDigits</code></del> <ins><code>true</code></ins></p>
+<p class="reason">Why no test catches it: The mutated condition only swaps the century prefix for two-digit years 26 to 99 (current year dependent), and day validity is identical across 19xx and 20xx except at 1900 vs 2000, which is unreachable on that branch, so the mutant is equivalent. The written test uses the existing test helper with &#39;YY/MM/DD&#39; to pin the boundary-year leap and day checks (valid &#39;99/12/31&#39; and &#39;00/02/29&#39;, invalid &#39;99/02/30&#39;), but it cannot distinguish the mutant. Assumption: the test was not run, per instructions.</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 115</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>after_colon.slice(0, 2) === &#39;//&#39;</code></del> <ins><code>false</code></ins></p>
+<p class="reason">Why no test catches it: When after_colon starts with &#39;//&#39;, the original code takes the starts_with_slashes branch and calls cleanUpProtocol directly. Under the mutation the else branch runs with first_slash_position 0, so before_slash is empty, no &#39;@&#39; is found, and looks_like_port is false (the string starts with &#39;/&#39;), so it also calls cleanUpProtocol with the same protocol check and the same URL slice. The observable result is identical for every input, so no input can kill this mutant. The test pins the scheme-with-// behaviour instead. I did not run the test, as instructed.</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 115</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>&#39;//&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Why no test catches it: The mutation makes starts_with_slashes always false except when after_colon is empty. When after_colon starts with &#39;//&#39;, the first slash is at index 0, so before_slash is &#39;&#39; and has no &#39;@&#39;, and looks_like_port is false, so the code reaches the same cleanUpProtocol call as the original&#39;s &#39;//&#39; branch, with identical protocol checks and had_explicit_protocol state. For empty after_colon, both versions call cleanUpProtocol and return false. The test I wrote covers &#39;http://example.com&#39;, &#39;https://example.com/path&#39; and &#39;http:&#39; as a closest check, but I did not confirm it against the code.</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 117</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>!starts_with_slashes</code></del> <ins><code>true</code></ins></p>
+<p class="reason">Why no test catches it: When starts_with_slashes is true, after_colon begins with &#39;/&#39;, so the mutated branch computes before_slash as &#39;&#39; (no &#39;@&#39;) and takes the else path that calls cleanUpProtocol exactly as the original&#39;s else branch does, with no side effects or extra returns; when it is false, the mutated and original code paths are identical. The test pins the adjacent slash-protocol behaviour but cannot distinguish the mutant.</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 214</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>auth.indexOf(&#39;:&#39;) &gt;= 0</code></del> <ins><code>true</code></ins></p>
+<p class="reason">Why no test catches it: The mutated clause `auth.indexOf(&#39;:&#39;) &gt;= 0` is redundant with `auth.split(&#39;:&#39;).length &gt; 2`, because a split with more than two parts implies at least one &#39;:&#39; is present, so replacing it with `true` cannot change the result and the mutant is equivalent. The test file I wrote asserts that userinfo with two or more colons is rejected and that single-colon or colon-free userinfo is accepted, but I did not run it, so it is unverified against the original code.</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 214</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>&#39;:&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Why no test catches it: The mutation turns auth.indexOf(&#39;:&#39;) &gt;= 0 into auth.indexOf(&#39;&#39;) &gt;= 0, which is always true, but the guarded condition auth.split(&#39;:&#39;).length &gt; 2 already implies that auth contains a colon, so the original and mutated conditions are logically identical and the mutant cannot change any observable result. The added test pins the intended behaviour that auth with more than one colon is rejected, using the validator&#39;s public API via the existing test helper.</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 234</p>
+<div class="body">
+<p class="where"><code>src/lib/isURL.js</code></p>
+<p class="change"><del><code>split.length</code></del> <ins><code>true</code></ins></p>
+<p class="reason">Why no test catches it: In src/lib/isURL.js line 234 the mutant makes the port assignment unconditional, so a host without a colon gets port_str = &#39;&#39; rather than null. port_str is only read in the check at line 239 and the else-if at line 244, and both treat &#39;&#39; exactly like null, so the result is unchanged; the written test (require_port with a host without a port, and with a port) passes on both versions and is the closest test available.</p>
+</div>
+</article>
+</section>
+<section aria-labelledby="pending">
+<h2 id="pending">Not reached</h2>
+<article class="entry">
+<p class="margin">line 56</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.at&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 57</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.be&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 58</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.ca&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 59</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.cl&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 60</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.co.il&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 61</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.co.nz&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 62</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.co.th&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 64</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.com&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 65</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.com.ar&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 66</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.com.au&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 67</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.com.br&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 68</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.com.gr&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 69</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.com.mx&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 70</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.com.pe&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 71</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.com.tr&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 72</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.com.vn&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 73</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.cz&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 74</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.de&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 75</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.dk&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 76</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.es&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 77</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.fr&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 78</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.hu&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 79</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.id&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 80</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.ie&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 81</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.in&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 82</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.it&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 83</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.jp&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 84</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.kr&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 85</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.lv&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 86</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.my&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 87</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.ph&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 88</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.pt&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 89</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.sa&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 90</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.sg&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 91</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;hotmail.sk&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 92</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;live.be&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 93</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;live.co.uk&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 94</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;live.com&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 95</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;live.com.ar&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 96</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;live.com.mx&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 97</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;live.de&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 98</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;live.es&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 99</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;live.eu&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 101</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;live.it&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 102</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;live.nl&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 103</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;msn.com&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 104</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.at&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 105</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.be&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 106</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.cl&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 113</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.com.br&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 114</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.com.gr&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 115</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.com.pe&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 116</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.com.tr&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 117</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.com.vn&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 118</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.cz&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 119</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.de&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 120</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.dk&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 121</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.es&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 122</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.fr&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 123</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.hu&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 124</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.id&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 126</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.in&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 127</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.it&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 128</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.jp&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 129</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.kr&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 130</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.lv&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 131</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.my&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 132</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.ph&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 133</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.pt&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 134</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.sa&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 135</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.sg&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 136</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;outlook.sk&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 143</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;rocketmail.com&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 145</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;yahoo.co.uk&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 147</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;yahoo.de&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 148</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;yahoo.fr&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 149</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;yahoo.in&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 150</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;yahoo.it&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 151</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;ymail.com&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 210</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>outlookdotcom_domains.indexOf(parts[1]) &gt;= 0</code></del> <ins><code>outlookdotcom_domains.indexOf(parts[1]) &gt; 0</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 221</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>yahoo_domains.indexOf(parts[1]) &gt;= 0</code></del> <ins><code>yahoo_domains.indexOf(parts[1]) &gt; 0</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 225</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>components.length &gt; 1</code></del> <ins><code>false</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 225</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>-1</code></del> <ins><code>+1</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+<article class="entry">
+<p class="margin">line 225</p>
+<div class="body">
+<p class="where"><code>src/lib/normalizeEmail.js</code></p>
+<p class="change"><del><code>&#39;-&#39;</code></del> <ins><code>&quot;&quot;</code></ins></p>
+<p class="reason">Status: pending</p>
+</div>
+</article>
+</section>
+</main>
+</body>
+</html>
