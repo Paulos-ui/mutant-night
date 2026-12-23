@@ -122,6 +122,6 @@ Chosen over Hotspot Court (security hotspot courtroom) and Day One (runs the set
 ## 2026-12-23: The 6-hour night, and a step limit I didn't know about
 - `2026-12-23T07-42-10-157Z`: 147 mutants planned, 63 handled in 6 h 21 min. 46 PRs with a passed gate, 11 equivalent, 6 for me. From 08:02 to 14:08 UTC it ran without a restart.
 - It ended with "workflow failed" and no cause. `AgentWorkflowRunner` defaults to `maxSupersteps: 64`, and one step per mutant plus the input step makes 63 mutants the most a run can do. Resuming doesn't reset the count.
-- To do: set `maxSupersteps` from the length of the list.
+- Fixed the same day: `maxSupersteps` is now set from the length of the list, and `superstepBudget: "per-invocation"` gives every resume a fresh count. Without that second setting a resumed night runs out one step early. A test runs 70 steps, crashes at the 67th and resumes.
 - Three internet drops were handled by the retry pauses. No proven test was lost.
 - `src/hours.mjs` prints how long each night worked, leaving out the gaps between a kill and a resume.

@@ -25,7 +25,7 @@ export function nightWorkflow(keys) {
  * The steps are deterministic tool calls (the AI work happens inside Tirion), so the
  * runtime's model slot holds an inert scripted model that is never asked anything.
  */
-export function nightRunner(handle) {
+export function nightRunner(handle, mutantCount) {
   const tools = new ToolRegistry();
   tools.register(tool({
     name: "handle_mutant",
@@ -41,6 +41,10 @@ export function nightRunner(handle) {
   return new AgentWorkflowRunner({
     runtime,
     agents: [],
+    // Omega stops a run after 64 steps by default. A night needs one per mutant, plus input and output.
+    // Counted per run: a resume uses an extra step, so a shared budget would end a crashed night early.
+    maxSupersteps: mutantCount + 2,
+    superstepBudget: "per-invocation",
     onEvent: (e) => {
       if (e.kind === "workflow.checkpointed") writeJsonAtomic(checkpointPath(), e.checkpoint);
     },
