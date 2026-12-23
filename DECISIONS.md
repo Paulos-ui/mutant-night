@@ -118,3 +118,10 @@ Chosen over Hotspot Court (security hotspot courtroom) and Day One (runs the set
 
 ## 2026-12-22: Longer time limit per test
 - A busy PC made one of validator.js's own tests pass its 2 s limit, so the Warden rejected a new test that had nothing to do with it. The Warden now runs mocha with `--timeout 20000`. A test that hangs still fails.
+
+## 2026-12-23: The 6-hour night, and a step limit I didn't know about
+- `2026-12-23T07-42-10-157Z`: 147 mutants planned, 63 handled in 6 h 21 min. 46 PRs with a passed gate, 11 equivalent, 6 for me. From 08:02 to 14:08 UTC it ran without a restart.
+- It ended with "workflow failed" and no cause. `AgentWorkflowRunner` defaults to `maxSupersteps: 64`, and one step per mutant plus the input step makes 63 mutants the most a run can do. Resuming doesn't reset the count.
+- To do: set `maxSupersteps` from the length of the list.
+- Three internet drops were handled by the retry pauses. No proven test was lost.
+- `src/hours.mjs` prints how long each night worked, leaving out the gaps between a kill and a resume.
