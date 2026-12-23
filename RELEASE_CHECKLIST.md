@@ -4,7 +4,7 @@
 - [x] README covers what the agents do and how to run them
 - [x] SonarQube Cloud connected, quality gate passing on `main`
 - [x] Pull-the-plug drill passed on a real night
-- [x] Unit tests pass (35)
+- [x] Unit tests pass (36)
 - [x] No keys in the repository; `.env.example` lists setting names only
 - [x] Run of 6 hours or more, log committed in `runs/`
 - [x] Morning report from that run committed

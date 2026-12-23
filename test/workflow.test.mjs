@@ -20,7 +20,7 @@ test("a night that dies mid-mutant resumes at that mutant without redoing finish
     return { status: "done", costUsd: 0.01 };
   };
 
-  const first = await nightRunner(handle).run(nightWorkflow(keys), { input: { runId: "t" } }).catch((e) => ({ status: "failed", e }));
+  const first = await nightRunner(handle, keys.length).run(nightWorkflow(keys), { input: { runId: "t" } }).catch((e) => ({ status: "failed", e }));
   assert.notEqual(first.status, "succeeded");
   const cp = loadCheckpoint();
   assert.ok(cp, "a checkpoint was written");
@@ -28,10 +28,30 @@ test("a night that dies mid-mutant resumes at that mutant without redoing finish
   assert.ok(!cp.completedNodeIds.includes("m_bbb"));
 
   crash = false;
-  const resumed = await nightRunner(handle).resume(nightWorkflow(keys), { input: { runId: "t" } }, { checkpoint: cp });
+  const resumed = await nightRunner(handle, keys.length).resume(nightWorkflow(keys), { input: { runId: "t" } }, { checkpoint: cp });
   assert.equal(resumed.status, "succeeded");
   assert.deepEqual(calls.filter((k) => k === "aaa").length, 1, "finished mutant never re-ran");
   assert.deepEqual(calls.filter((k) => k === "ccc").length, 1);
+});
+
+test("a night longer than Omega's default 64 steps runs, and resumes past step 64", async () => {
+  const keys = Array.from({ length: 70 }, (_, i) => `k${i}`);
+  const calls = [];
+  let crash = true;
+  const handle = async (key) => {
+    calls.push(key);
+    if (key === "k66" && crash) throw new Error("power cut");
+    return { status: "done", costUsd: 0 };
+  };
+
+  await nightRunner(handle, keys.length).run(nightWorkflow(keys), { input: { runId: "long" } }).catch(() => {});
+  assert.equal(calls.at(-1), "k66", "the first run got past step 64");
+
+  crash = false;
+  const resumed = await nightRunner(handle, keys.length).resume(nightWorkflow(keys), { input: { runId: "long" } }, { checkpoint: loadCheckpoint() });
+  assert.equal(resumed.status, "succeeded");
+  assert.equal(new Set(calls).size, 70);
+  assert.equal(calls.length, 71, "only the interrupted mutant ran twice");
 });
 
 test("sonarGate waits through NONE and returns the PR's gate status", async () => {

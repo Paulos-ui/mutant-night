@@ -64,7 +64,7 @@ async function runNight(plan, checkpoint) {
     log,
     recover: (key) => recoverTarget(byKey.get(key)),
     setAside: (key, err) => setAside(byKey.get(key), err),
-  }));
+  }), plan.keys.length);
   const wf = nightWorkflow(plan.keys);
   const input = { runId: plan.runId };
   const result = checkpoint ? await runner.resume(wf, { input }, { checkpoint }) : await runner.run(wf, { input });

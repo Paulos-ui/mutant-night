@@ -32,7 +32,7 @@ Stryker report ──► Omega workflow (one checkpointed step per surviving mut
 
 On [validator.js](https://github.com/validatorjs/validator.js) (MIT), forked to [Paulos-ui/validator.js](https://github.com/Paulos-ui/validator.js):
 
-- **Longest night: 6 h 21 min, 63 mutants** ([log](runs/2026-12-23T07-42-10-157Z.jsonl), [morning report](runs/2026-12-23T07-42-10-157Z.html)). 46 became PRs and all 46 passed SonarQube's quality gate. 11 look equivalent, and 6 need a person. I killed it twice in the first 20 minutes to film the plug being pulled. After that it ran 6 h 6 min with nobody touching it, and got through three internet drops by itself. It stopped at Omega's step limit (see Limitations). Tirion cost $0.25 in total.
+- **Longest night: 6 h 21 min, 63 mutants** ([log](runs/2026-12-23T07-42-10-157Z.jsonl), [morning report](runs/2026-12-23T07-42-10-157Z.html)). 46 became PRs and all 46 passed SonarQube's quality gate. 11 look equivalent, and 6 need a person. I killed it twice in the first 20 minutes to film the plug being pulled. After that it ran 6 h 6 min with nobody touching it, and got through three internet drops by itself. It stopped at Omega's default limit of 64 workflow steps. The limit now grows with the list. Tirion cost $0.25 in total.
 - The night before: 3 h 30 min, cut short by a PC crash. Every night is listed in [runs/](runs/README.md).
 - Stryker on `src/lib/isEmail.js`: 244 mutants, 39 survivors (mutation score 84.0%).
 - Mutants killed with tests the Warden verified: `6e8269e22e`, `9be205fc5e`, `2943e7131b`, `034b8ef6e6`, `cb8fa62fde`. These were the first five, from the test runs.
@@ -94,12 +94,11 @@ All settings are environment variables with working defaults. See `.env.example`
 npm test
 ```
 
-35 `node:test` tests cover report parsing, mutant patching, stable mutant keys, the SonarQube gate poller, crash and resume, retries and set-aside mutants, git recovery in a throwaway repository, path checks on command-line input, the morning report (including escaping of untrusted code), and the count of hours worked.
+36 `node:test` tests cover report parsing, mutant patching, stable mutant keys, the SonarQube gate poller, crash and resume, retries and set-aside mutants, git recovery in a throwaway repository, path checks on command-line input, the morning report (including escaping of untrusted code), and the count of hours worked.
 
 ## Limitations
 
 - **Speed.** About 10–18 minutes per mutant on the development machine (8 GB RAM, slow network). In a traced run Tirion took ~4 minutes to reach its first model request, and the Warden's three test runs took 1–4 minutes. That means roughly 20–35 mutants in six hours, run one at a time.
-- **63 mutants per night.** Omega allows 64 workflow steps in a run by default, and I haven't raised that yet. A longer list stops there, and `resume` can't get past it, so the rest needs a new `start`.
 - **SonarQube Vortex isn't used.** Tirion's built-in SonarQube integration needs a paid SonarQube Cloud plan. The Warden reads the PR's quality gate from SonarQube's public API instead.
 - **One target so far.** The test command and suite layout are configurable, but only validator.js (mocha + Babel) has been run.
 - **No auto-merge.** PRs stop at a passed gate and wait for a person.
