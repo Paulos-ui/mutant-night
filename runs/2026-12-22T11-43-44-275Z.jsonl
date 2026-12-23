@@ -1,0 +1,154 @@
+{"t":"2026-12-22T11:47:51.885Z","pid":14096,"kind":"night.start","mutants":39,"publish":true,"from":0}
+{"t":"2026-12-22T11:47:52.236Z","pid":14096,"kind":"mutant.start","key":"9be205fc5e","file":"src/lib/isEmail.js","line":10,"mutator":"BooleanLiteral","status":"verified"}
+{"t":"2026-12-22T11:48:46.680Z","pid":14096,"kind":"warden.pr","key":"9be205fc5e","branch":"mutant-night/9be205fc5e","pr":2,"url":"https://github.com/Paulos-ui/validator.js/pull/2","reused":false}
+{"t":"2026-12-22T11:48:46.681Z","pid":14096,"kind":"warden.gate.wait","key":"9be205fc5e","pr":2}
+{"t":"2026-12-22T11:49:48.587Z","pid":14096,"kind":"warden.gate","key":"9be205fc5e","pr":2,"status":"OK"}
+{"t":"2026-12-22T11:49:49.124Z","pid":14096,"kind":"mutant.start","key":"0f56762e31","file":"src/lib/isEmail.js","line":17,"mutator":"ArrayDeclaration","status":"pending"}
+{"t":"2026-12-22T11:49:49.125Z","pid":14096,"kind":"smith.start","key":"0f56762e31","attempt":1}
+{"t":"2026-12-22T12:05:14.023Z","pid":14096,"kind":"smith.done","key":"0f56762e31","ok":false,"seconds":925,"usd":0,"wroteTest":true,"error":"tool: read_slice, src/lib/isEmail.js\ntool: read_slice, test/testFunctions.js\ntool: write_file, test/mutants/isEmail.0f56762e31.test.js\n\nwarning: --timeout elapsed; cancelling the run and finalizing the session"}
+{"t":"2026-12-22T12:05:14.024Z","pid":14096,"kind":"warden.verify","key":"0f56762e31"}
+{"t":"2026-12-22T12:07:43.834Z","pid":14096,"kind":"warden.verdict","key":"0f56762e31","verdict":"rejected","reason":"the new test still passes when the mutation is applied, so it does not detect it"}
+{"t":"2026-12-22T12:07:43.844Z","pid":14096,"kind":"smith.start","key":"0f56762e31","attempt":2}
+{"t":"2026-12-22T12:13:18.981Z","pid":14096,"kind":"smith.done","key":"0f56762e31","ok":true,"seconds":335,"usd":0.003673,"wroteTest":true}
+{"t":"2026-12-22T12:13:18.982Z","pid":14096,"kind":"warden.verify","key":"0f56762e31"}
+{"t":"2026-12-22T12:13:40.513Z","pid":14096,"kind":"warden.verdict","key":"0f56762e31","verdict":"rejected","reason":"the new test still passes when the mutation is applied, so it does not detect it"}
+{"t":"2026-12-22T12:13:40.514Z","pid":14096,"kind":"mutant.equivalent","key":"0f56762e31","reason":"The mutant adds one plain-string entry with uppercase letters and spaces to the default host_blacklist; isEmail compares it only against the lowercased domain with strict equality (checkHost), which can never match, so the blacklist branch never returns false and every observable result is unchanged. The written test pins ordinary default-option acceptance and explicit host_blacklist rejection, which pass on both original and mutated code."}
+{"t":"2026-12-22T12:13:43.974Z","pid":14096,"kind":"mutant.start","key":"b80fa283ce","file":"src/lib/isEmail.js","line":23,"mutator":"Regex","status":"pending"}
+{"t":"2026-12-22T12:13:43.974Z","pid":14096,"kind":"smith.start","key":"b80fa283ce","attempt":1}
+{"t":"2026-12-22T12:17:11.576Z","pid":14096,"kind":"smith.done","key":"b80fa283ce","ok":true,"seconds":208,"usd":0.004839,"wroteTest":true}
+{"t":"2026-12-22T12:17:11.577Z","pid":14096,"kind":"warden.verify","key":"b80fa283ce"}
+{"t":"2026-12-22T12:17:33.567Z","pid":14096,"kind":"warden.verdict","key":"b80fa283ce","verdict":"killed","reason":"passes on the original, fails on the mutant, full suite green"}
+{"t":"2026-12-22T12:18:00.863Z","pid":14096,"kind":"warden.pr","key":"b80fa283ce","branch":"mutant-night/b80fa283ce","pr":3,"url":"https://github.com/Paulos-ui/validator.js/pull/3","reused":false}
+{"t":"2026-12-22T12:18:00.863Z","pid":14096,"kind":"warden.gate.wait","key":"b80fa283ce","pr":3}
+{"t":"2026-12-22T12:19:03.338Z","pid":14096,"kind":"warden.gate","key":"b80fa283ce","pr":3,"status":"OK"}
+{"t":"2026-12-22T12:19:03.458Z","pid":14096,"kind":"mutant.start","key":"86cf4844ef","file":"src/lib/isEmail.js","line":25,"mutator":"Regex","status":"pending"}
+{"t":"2026-12-22T12:19:03.459Z","pid":14096,"kind":"smith.start","key":"86cf4844ef","attempt":1}
+{"t":"2026-12-22T12:21:27.228Z","pid":14096,"kind":"smith.done","key":"86cf4844ef","ok":true,"seconds":144,"usd":0.002511,"wroteTest":true}
+{"t":"2026-12-22T12:21:27.229Z","pid":14096,"kind":"warden.verify","key":"86cf4844ef"}
+{"t":"2026-12-22T12:21:37.231Z","pid":14096,"kind":"warden.verdict","key":"86cf4844ef","verdict":"killed","reason":"passes on the original, fails on the mutant, full suite green"}
+{"t":"2026-12-22T12:21:49.321Z","pid":14096,"kind":"warden.pr","key":"86cf4844ef","branch":"mutant-night/86cf4844ef","pr":4,"url":"https://github.com/Paulos-ui/validator.js/pull/4","reused":false}
+{"t":"2026-12-22T12:21:49.321Z","pid":14096,"kind":"warden.gate.wait","key":"86cf4844ef","pr":4}
+{"t":"2026-12-22T12:22:52.436Z","pid":14096,"kind":"warden.gate","key":"86cf4844ef","pr":4,"status":"OK"}
+{"t":"2026-12-22T12:22:52.639Z","pid":14096,"kind":"mutant.start","key":"1f033bb654","file":"src/lib/isEmail.js","line":25,"mutator":"Regex","status":"pending"}
+{"t":"2026-12-22T12:22:52.640Z","pid":14096,"kind":"smith.start","key":"1f033bb654","attempt":1}
+{"t":"2026-12-22T12:26:11.224Z","pid":14096,"kind":"smith.done","key":"1f033bb654","ok":true,"seconds":199,"usd":0.002514,"wroteTest":true}
+{"t":"2026-12-22T12:26:11.224Z","pid":14096,"kind":"warden.verify","key":"1f033bb654"}
+{"t":"2026-12-22T12:26:28.860Z","pid":14096,"kind":"warden.verdict","key":"1f033bb654","verdict":"killed","reason":"passes on the original, fails on the mutant, full suite green"}
+{"t":"2026-12-22T12:26:44.559Z","pid":14096,"kind":"warden.pr","key":"1f033bb654","branch":"mutant-night/1f033bb654","pr":5,"url":"https://github.com/Paulos-ui/validator.js/pull/5","reused":false}
+{"t":"2026-12-22T12:26:44.560Z","pid":14096,"kind":"warden.gate.wait","key":"1f033bb654","pr":5}
+{"t":"2026-12-22T12:27:47.305Z","pid":14096,"kind":"warden.gate","key":"1f033bb654","pr":5,"status":"OK"}
+{"t":"2026-12-22T12:27:47.571Z","pid":14096,"kind":"mutant.start","key":"4eda8f71de","file":"src/lib/isEmail.js","line":25,"mutator":"Regex","status":"pending"}
+{"t":"2026-12-22T12:27:47.571Z","pid":14096,"kind":"smith.start","key":"4eda8f71de","attempt":1}
+{"t":"2026-12-22T12:30:18.087Z","pid":14096,"kind":"smith.done","key":"4eda8f71de","ok":true,"seconds":151,"usd":0.002383,"wroteTest":true}
+{"t":"2026-12-22T12:30:18.088Z","pid":14096,"kind":"warden.verify","key":"4eda8f71de"}
+{"t":"2026-12-22T12:30:31.129Z","pid":14096,"kind":"warden.verdict","key":"4eda8f71de","verdict":"killed","reason":"passes on the original, fails on the mutant, full suite green"}
+{"t":"2026-12-22T12:30:43.385Z","pid":14096,"kind":"warden.pr","key":"4eda8f71de","branch":"mutant-night/4eda8f71de","pr":6,"url":"https://github.com/Paulos-ui/validator.js/pull/6","reused":false}
+{"t":"2026-12-22T12:30:43.386Z","pid":14096,"kind":"warden.gate.wait","key":"4eda8f71de","pr":6}
+{"t":"2026-12-22T12:31:46.063Z","pid":14096,"kind":"warden.gate","key":"4eda8f71de","pr":6,"status":"OK"}
+{"t":"2026-12-22T12:31:46.180Z","pid":14096,"kind":"mutant.start","key":"21eea65e29","file":"src/lib/isEmail.js","line":26,"mutator":"Regex","status":"pending"}
+{"t":"2026-12-22T12:31:46.180Z","pid":14096,"kind":"smith.start","key":"21eea65e29","attempt":1}
+{"t":"2026-12-22T12:34:04.931Z","pid":14096,"kind":"smith.done","key":"21eea65e29","ok":true,"seconds":139,"usd":0.002794,"wroteTest":true}
+{"t":"2026-12-22T12:34:04.931Z","pid":14096,"kind":"warden.verify","key":"21eea65e29"}
+{"t":"2026-12-22T12:34:14.646Z","pid":14096,"kind":"warden.verdict","key":"21eea65e29","verdict":"killed","reason":"passes on the original, fails on the mutant, full suite green"}
+{"t":"2026-12-22T12:34:27.117Z","pid":14096,"kind":"warden.pr","key":"21eea65e29","branch":"mutant-night/21eea65e29","pr":7,"url":"https://github.com/Paulos-ui/validator.js/pull/7","reused":false}
+{"t":"2026-12-22T12:34:27.118Z","pid":14096,"kind":"warden.gate.wait","key":"21eea65e29","pr":7}
+{"t":"2026-12-22T12:35:28.907Z","pid":14096,"kind":"warden.gate","key":"21eea65e29","pr":7,"status":"OK"}
+{"t":"2026-12-22T12:35:29.033Z","pid":14096,"kind":"mutant.start","key":"14528a0182","file":"src/lib/isEmail.js","line":26,"mutator":"Regex","status":"pending"}
+{"t":"2026-12-22T12:35:29.033Z","pid":14096,"kind":"smith.start","key":"14528a0182","attempt":1}
+{"t":"2026-12-22T12:38:45.525Z","pid":14096,"kind":"smith.done","key":"14528a0182","ok":true,"seconds":196,"usd":0.002712,"wroteTest":true}
+{"t":"2026-12-22T12:38:45.526Z","pid":14096,"kind":"warden.verify","key":"14528a0182"}
+{"t":"2026-12-22T12:38:57.523Z","pid":14096,"kind":"warden.verdict","key":"14528a0182","verdict":"killed","reason":"passes on the original, fails on the mutant, full suite green"}
+{"t":"2026-12-22T12:39:16.302Z","pid":14096,"kind":"warden.pr","key":"14528a0182","branch":"mutant-night/14528a0182","pr":8,"url":"https://github.com/Paulos-ui/validator.js/pull/8","reused":false}
+{"t":"2026-12-22T12:39:16.303Z","pid":14096,"kind":"warden.gate.wait","key":"14528a0182","pr":8}
+{"t":"2026-12-22T12:40:18.734Z","pid":14096,"kind":"warden.gate","key":"14528a0182","pr":8,"status":"OK"}
+{"t":"2026-12-22T12:40:18.921Z","pid":14096,"kind":"mutant.start","key":"848a165c07","file":"src/lib/isEmail.js","line":28,"mutator":"Regex","status":"pending"}
+{"t":"2026-12-22T12:40:18.921Z","pid":14096,"kind":"smith.start","key":"848a165c07","attempt":1}
+{"t":"2026-12-22T12:43:54.832Z","pid":14096,"kind":"smith.done","key":"848a165c07","ok":true,"seconds":216,"usd":0.003049,"wroteTest":true}
+{"t":"2026-12-22T12:43:54.833Z","pid":14096,"kind":"warden.verify","key":"848a165c07"}
+{"t":"2026-12-22T12:44:53.714Z","pid":14096,"kind":"warden.verdict","key":"848a165c07","verdict":"killed","reason":"passes on the original, fails on the mutant, full suite green"}
+{"t":"2026-12-22T12:49:21.887Z","pid":14096,"kind":"warden.pr","key":"848a165c07","branch":"mutant-night/848a165c07","pr":9,"url":"https://github.com/Paulos-ui/validator.js/pull/9","reused":false}
+{"t":"2026-12-22T12:49:21.887Z","pid":14096,"kind":"warden.gate.wait","key":"848a165c07","pr":9}
+{"t":"2026-12-22T12:50:25.039Z","pid":14096,"kind":"warden.gate","key":"848a165c07","pr":9,"status":"OK"}
+{"t":"2026-12-22T12:50:25.182Z","pid":14096,"kind":"mutant.start","key":"e39e9f4dbb","file":"src/lib/isEmail.js","line":28,"mutator":"Regex","status":"pending"}
+{"t":"2026-12-22T12:50:25.183Z","pid":14096,"kind":"smith.start","key":"e39e9f4dbb","attempt":1}
+{"t":"2026-12-22T13:01:41.772Z","pid":14096,"kind":"smith.done","key":"e39e9f4dbb","ok":true,"seconds":676,"usd":0.003817,"wroteTest":true}
+{"t":"2026-12-22T13:01:41.773Z","pid":14096,"kind":"warden.verify","key":"e39e9f4dbb"}
+{"t":"2026-12-22T13:02:32.907Z","pid":14096,"kind":"warden.verdict","key":"e39e9f4dbb","verdict":"killed","reason":"passes on the original, fails on the mutant, full suite green"}
+{"t":"2026-12-22T13:02:46.116Z","pid":14096,"kind":"warden.pr","key":"e39e9f4dbb","branch":"mutant-night/e39e9f4dbb","pr":10,"url":"https://github.com/Paulos-ui/validator.js/pull/10","reused":false}
+{"t":"2026-12-22T13:02:46.117Z","pid":14096,"kind":"warden.gate.wait","key":"e39e9f4dbb","pr":10}
+{"t":"2026-12-22T13:03:48.744Z","pid":14096,"kind":"warden.gate","key":"e39e9f4dbb","pr":10,"status":"OK"}
+{"t":"2026-12-22T13:03:49.449Z","pid":14096,"kind":"mutant.skip","key":"6e8269e22e","status":"done"}
+{"t":"2026-12-22T13:03:49.497Z","pid":14096,"kind":"mutant.start","key":"2943e7131b","file":"src/lib/isEmail.js","line":68,"mutator":"ConditionalExpression","status":"verified"}
+{"t":"2026-12-22T13:04:02.456Z","pid":14096,"kind":"warden.pr","key":"2943e7131b","branch":"mutant-night/2943e7131b","pr":11,"url":"https://github.com/Paulos-ui/validator.js/pull/11","reused":false}
+{"t":"2026-12-22T13:04:02.456Z","pid":14096,"kind":"warden.gate.wait","key":"2943e7131b","pr":11}
+{"t":"2026-12-22T13:05:05.217Z","pid":14096,"kind":"warden.gate","key":"2943e7131b","pr":11,"status":"OK"}
+{"t":"2026-12-22T13:05:05.317Z","pid":14096,"kind":"mutant.start","key":"cd1dfe5f7d","file":"src/lib/isEmail.js","line":75,"mutator":"Regex","status":"pending"}
+{"t":"2026-12-22T13:05:05.318Z","pid":14096,"kind":"smith.start","key":"cd1dfe5f7d","attempt":1}
+{"t":"2026-12-22T13:08:39.781Z","pid":14096,"kind":"smith.done","key":"cd1dfe5f7d","ok":true,"seconds":214,"usd":0.007215,"wroteTest":true}
+{"t":"2026-12-22T13:08:39.782Z","pid":14096,"kind":"warden.verify","key":"cd1dfe5f7d"}
+{"t":"2026-12-22T13:08:53.424Z","pid":14096,"kind":"warden.verdict","key":"cd1dfe5f7d","verdict":"killed","reason":"passes on the original, fails on the mutant, full suite green"}
+{"t":"2026-12-22T13:09:11.930Z","pid":14096,"kind":"warden.pr","key":"cd1dfe5f7d","branch":"mutant-night/cd1dfe5f7d","pr":12,"url":"https://github.com/Paulos-ui/validator.js/pull/12","reused":false}
+{"t":"2026-12-22T13:09:11.930Z","pid":14096,"kind":"warden.gate.wait","key":"cd1dfe5f7d","pr":12}
+{"t":"2026-12-22T13:10:14.213Z","pid":14096,"kind":"warden.gate","key":"cd1dfe5f7d","pr":12,"status":"OK"}
+{"t":"2026-12-22T13:10:15.301Z","pid":14096,"kind":"mutant.start","key":"1217d81f0c","file":"src/lib/isEmail.js","line":75,"mutator":"Regex","status":"pending"}
+{"t":"2026-12-22T13:10:15.302Z","pid":14096,"kind":"smith.start","key":"1217d81f0c","attempt":1}
+{"t":"2026-12-22T13:14:02.402Z","pid":14096,"kind":"smith.done","key":"1217d81f0c","ok":true,"seconds":227,"usd":0.002976,"wroteTest":true}
+{"t":"2026-12-22T13:14:02.404Z","pid":14096,"kind":"warden.verify","key":"1217d81f0c"}
+{"t":"2026-12-22T13:14:14.000Z","pid":14096,"kind":"warden.verdict","key":"1217d81f0c","verdict":"killed","reason":"passes on the original, fails on the mutant, full suite green"}
+{"t":"2026-12-22T13:14:35.701Z","pid":14096,"kind":"warden.pr","key":"1217d81f0c","branch":"mutant-night/1217d81f0c","pr":13,"url":"https://github.com/Paulos-ui/validator.js/pull/13","reused":false}
+{"t":"2026-12-22T13:14:35.701Z","pid":14096,"kind":"warden.gate.wait","key":"1217d81f0c","pr":13}
+{"t":"2026-12-22T13:15:37.748Z","pid":14096,"kind":"warden.gate","key":"1217d81f0c","pr":13,"status":"OK"}
+{"t":"2026-12-22T13:15:38.163Z","pid":14096,"kind":"mutant.start","key":"cb8fa62fde","file":"src/lib/isEmail.js","line":92,"mutator":"EqualityOperator","status":"verified"}
+{"t":"2026-12-22T13:15:52.933Z","pid":14096,"kind":"warden.pr","key":"cb8fa62fde","branch":"mutant-night/cb8fa62fde","pr":14,"url":"https://github.com/Paulos-ui/validator.js/pull/14","reused":false}
+{"t":"2026-12-22T13:15:52.934Z","pid":14096,"kind":"warden.gate.wait","key":"cb8fa62fde","pr":14}
+{"t":"2026-12-22T13:16:55.440Z","pid":14096,"kind":"warden.gate","key":"cb8fa62fde","pr":14,"status":"OK"}
+{"t":"2026-12-22T13:16:55.612Z","pid":14096,"kind":"mutant.start","key":"5555e728ca","file":"src/lib/isEmail.js","line":100,"mutator":"ConditionalExpression","status":"pending"}
+{"t":"2026-12-22T13:16:55.613Z","pid":14096,"kind":"smith.start","key":"5555e728ca","attempt":1}
+{"t":"2026-12-22T13:19:41.900Z","pid":14096,"kind":"smith.done","key":"5555e728ca","ok":true,"seconds":166,"usd":0.003221,"wroteTest":true}
+{"t":"2026-12-22T13:19:41.901Z","pid":14096,"kind":"warden.verify","key":"5555e728ca"}
+{"t":"2026-12-22T13:19:52.884Z","pid":14096,"kind":"warden.verdict","key":"5555e728ca","verdict":"rejected","reason":"the new test still passes when the mutation is applied, so it does not detect it"}
+{"t":"2026-12-22T13:19:52.886Z","pid":14096,"kind":"mutant.equivalent","key":"5555e728ca","reason":"When host_blacklist.length is 0 (or not > 0), checkHost iterates zero times and returns false, so replacing the guard with true changes nothing; the mutated call only adds a redundant checkHost call. The test pins the empty-blacklist valid case and the non-empty blacklist rejection, but it cannot distinguish the mutant."}
+{"t":"2026-12-22T13:19:53.313Z","pid":14096,"kind":"mutant.skip","key":"64f4119293","status":"needs-human"}
+{"t":"2026-12-22T13:19:53.322Z","pid":14096,"kind":"mutant.start","key":"7805c8777d","file":"src/lib/isEmail.js","line":108,"mutator":"StringLiteral","status":"pending"}
+{"t":"2026-12-22T13:19:53.323Z","pid":14096,"kind":"smith.start","key":"7805c8777d","attempt":1}
+{"t":"2026-12-22T13:23:34.112Z","pid":14096,"kind":"smith.done","key":"7805c8777d","ok":true,"seconds":216,"usd":0.002295,"wroteTest":true}
+{"t":"2026-12-22T13:23:34.112Z","pid":14096,"kind":"warden.verify","key":"7805c8777d"}
+{"t":"2026-12-22T13:24:17.850Z","pid":14096,"kind":"warden.verdict","key":"7805c8777d","verdict":"rejected","reason":"the full suite fails with the new test:\n\n  1) Exports\n       should export the version number:\n     Error: Timeout of 2000ms exceeded. For async tests and hooks, ensure \"done()\" is called; if returning a Promise, ensure it resolves. (C:\\Users\\MY PC\\Desktop\\mutant-night\\targets\\validator\\test\\exports.test.js)\n      at processImmediate (node:internal/timers:574:21)\n\n\n\n(node:13888) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/MY%20PC/Desktop/mutant-night/targets/validator/test/validators.test.js is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to \\\\?\\C:\\Users\\MY PC\\Desktop\\mutant-night\\targets\\validator\\package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)"}
+{"t":"2026-12-22T13:24:19.562Z","pid":14096,"kind":"smith.start","key":"7805c8777d","attempt":2}
+{"t":"2026-12-22T13:39:26.900Z","pid":14096,"kind":"smith.done","key":"7805c8777d","ok":false,"seconds":906,"usd":0,"wroteTest":true,"error":"tool: read_slice, src/lib/isEmail.js\ntool: glob, test/**/*.js\ntool: write_file, test/mutants/isEmail.7805c8777d.test.js\n\nwarning: --timeout elapsed; cancelling the run and finalizing the session"}
+{"t":"2026-12-22T13:39:27.401Z","pid":14096,"kind":"warden.verify","key":"7805c8777d"}
+{"t":"2026-12-22T13:45:39.044Z","pid":14096,"kind":"warden.verdict","key":"7805c8777d","verdict":"killed","reason":"passes on the original, fails on the mutant, full suite green"}
+{"t":"2026-12-22T13:47:55.588Z","pid":14096,"kind":"warden.pr","key":"7805c8777d","branch":"mutant-night/7805c8777d","pr":15,"url":"https://github.com/Paulos-ui/validator.js/pull/15","reused":false}
+{"t":"2026-12-22T13:47:55.602Z","pid":14096,"kind":"warden.gate.wait","key":"7805c8777d","pr":15}
+{"t":"2026-12-22T13:48:30.227Z","pid":14096,"kind":"warden.gate","key":"7805c8777d","pr":15,"status":"OK"}
+{"t":"2026-12-22T13:48:32.521Z","pid":14096,"kind":"mutant.start","key":"034b8ef6e6","file":"src/lib/isEmail.js","line":110,"mutator":"ConditionalExpression","status":"pending"}
+{"t":"2026-12-22T13:48:32.523Z","pid":14096,"kind":"warden.leftover","key":"034b8ef6e6","testFile":"test/mutants/isEmail.034b8ef6e6.test.js"}
+{"t":"2026-12-22T13:48:32.523Z","pid":14096,"kind":"warden.verify","key":"034b8ef6e6"}
+{"t":"2026-12-22T13:52:46.199Z","pid":14096,"kind":"warden.verdict","key":"034b8ef6e6","verdict":"killed","reason":"passes on the original, fails on the mutant, full suite green"}
+{"t":"2026-12-22T13:53:28.204Z","pid":14096,"kind":"warden.pr","key":"034b8ef6e6","branch":"mutant-night/034b8ef6e6","pr":16,"url":"https://github.com/Paulos-ui/validator.js/pull/16","reused":false}
+{"t":"2026-12-22T13:53:28.205Z","pid":14096,"kind":"warden.gate.wait","key":"034b8ef6e6","pr":16}
+{"t":"2026-12-22T13:54:31.650Z","pid":14096,"kind":"warden.gate","key":"034b8ef6e6","pr":16,"status":"OK"}
+{"t":"2026-12-22T13:54:33.758Z","pid":14096,"kind":"mutant.start","key":"148b64be79","file":"src/lib/isEmail.js","line":110,"mutator":"ConditionalExpression","status":"pending"}
+{"t":"2026-12-22T13:54:33.760Z","pid":14096,"kind":"smith.start","key":"148b64be79","attempt":1}
+{"t":"2026-12-22T14:12:35.450Z","pid":14096,"kind":"smith.done","key":"148b64be79","ok":true,"seconds":1074,"usd":0.003114,"wroteTest":true}
+{"t":"2026-12-22T14:12:35.451Z","pid":14096,"kind":"warden.verify","key":"148b64be79"}
+{"t":"2026-12-22T14:16:12.280Z","pid":14096,"kind":"warden.verdict","key":"148b64be79","verdict":"killed","reason":"passes on the original, fails on the mutant, full suite green"}
+{"t":"2026-12-22T14:16:41.655Z","pid":14096,"kind":"mutant.error","key":"148b64be79","attempt":1,"error":"Error: git fetch --depth 1 origin master failed: fatal: unable to access 'https://github.com/Paulos-ui/validator.js.git/': Could not resolve host: github.com\n    at mustGit (file:///C:/Users/MY%20PC/Desktop/mutant-night/src/warden.mjs:13:27)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async publish (file:///C:/Users/MY%20PC/Desktop/mutant-night/src/warden.mjs:132:5)\n    at async handleMutant (file:///C:/Users/MY%20PC/Desktop/mutant-night/src/pipeline.mjs:106:14)\n    at async file:///C:/Users/MY%20PC/Desktop/mutant-night/src/resilience.mjs:25:21\n    at async Object.execute (file:///C:/Users/MY%20PC/Desktop/mutant-night/src/workflow.mjs:35:19)\n    at async ToolRegistry.executeOnce (file:///C:/Users/MY%20PC/Desktop/mutant-night/node_modules/@future-agi/omega-core/dist/tools.js:675:27)\n    at async ToolRegistry.execute (file:///C:/Users/MY%20PC/Desktop/mutant-night/node_modules/@future-agi/omega-core/dist/tools.js:538:20)\n    at async inScope (file:///C:/Users/MY%20PC/Desktop/mutant-night/node_modules/@future-agi/omega-core/dist/trace-context/active-trace-headers.js:26:16)\n    at async runWithWorkflowInterrupts (file:///C:/Users/MY%20PC/Desktop/mutant-night/node_modules/@future-agi/omega-core/dist/workflow-tool-interrupt.js:91:18)"}
+{"t":"2026-12-22T14:16:44.287Z","pid":14096,"kind":"night.wait","key":"148b64be79","seconds":30}
+{"t":"2026-12-22T14:17:15.436Z","pid":14096,"kind":"mutant.start","key":"148b64be79","file":"src/lib/isEmail.js","line":110,"mutator":"ConditionalExpression","status":"verified"}
+{"t":"2026-12-22T14:17:21.374Z","pid":14096,"kind":"mutant.error","key":"148b64be79","attempt":2,"error":"Error: git fetch --depth 1 origin master failed: fatal: unable to access 'https://github.com/Paulos-ui/validator.js.git/': Could not resolve host: github.com\n    at mustGit (file:///C:/Users/MY%20PC/Desktop/mutant-night/src/warden.mjs:13:27)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async publish (file:///C:/Users/MY%20PC/Desktop/mutant-night/src/warden.mjs:132:5)\n    at async handleMutant (file:///C:/Users/MY%20PC/Desktop/mutant-night/src/pipeline.mjs:106:14)\n    at async file:///C:/Users/MY%20PC/Desktop/mutant-night/src/resilience.mjs:25:21\n    at async Object.execute (file:///C:/Users/MY%20PC/Desktop/mutant-night/src/workflow.mjs:35:19)\n    at async ToolRegistry.executeOnce (file:///C:/Users/MY%20PC/Desktop/mutant-night/node_modules/@future-agi/omega-core/dist/tools.js:675:27)\n    at async ToolRegistry.execute (file:///C:/Users/MY%20PC/Desktop/mutant-night/node_modules/@future-agi/omega-core/dist/tools.js:538:20)\n    at async inScope (file:///C:/Users/MY%20PC/Desktop/mutant-night/node_modules/@future-agi/omega-core/dist/trace-context/active-trace-headers.js:26:16)\n    at async runWithWorkflowInterrupts (file:///C:/Users/MY%20PC/Desktop/mutant-night/node_modules/@future-agi/omega-core/dist/workflow-tool-interrupt.js:91:18)"}
+{"t":"2026-12-22T14:17:26.760Z","pid":14096,"kind":"night.wait","key":"148b64be79","seconds":300}
+{"t":"2026-12-22T14:22:27.296Z","pid":14096,"kind":"mutant.start","key":"148b64be79","file":"src/lib/isEmail.js","line":110,"mutator":"ConditionalExpression","status":"verified"}
+{"t":"2026-12-22T14:24:51.254Z","pid":14096,"kind":"mutant.error","key":"148b64be79","attempt":3,"error":"Error: git fetch --depth 1 origin master failed: fatal: unable to access 'https://github.com/Paulos-ui/validator.js.git/': Could not resolve host: github.com\n    at mustGit (file:///C:/Users/MY%20PC/Desktop/mutant-night/src/warden.mjs:13:27)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async publish (file:///C:/Users/MY%20PC/Desktop/mutant-night/src/warden.mjs:132:5)\n    at async handleMutant (file:///C:/Users/MY%20PC/Desktop/mutant-night/src/pipeline.mjs:106:14)\n    at async file:///C:/Users/MY%20PC/Desktop/mutant-night/src/resilience.mjs:25:21\n    at async Object.execute (file:///C:/Users/MY%20PC/Desktop/mutant-night/src/workflow.mjs:35:19)\n    at async ToolRegistry.executeOnce (file:///C:/Users/MY%20PC/Desktop/mutant-night/node_modules/@future-agi/omega-core/dist/tools.js:675:27)\n    at async ToolRegistry.execute (file:///C:/Users/MY%20PC/Desktop/mutant-night/node_modules/@future-agi/omega-core/dist/tools.js:538:20)\n    at async inScope (file:///C:/Users/MY%20PC/Desktop/mutant-night/node_modules/@future-agi/omega-core/dist/trace-context/active-trace-headers.js:26:16)\n    at async runWithWorkflowInterrupts (file:///C:/Users/MY%20PC/Desktop/mutant-night/node_modules/@future-agi/omega-core/dist/workflow-tool-interrupt.js:91:18)"}
+{"t":"2026-12-22T14:24:55.489Z","pid":14096,"kind":"mutant.set-aside","key":"148b64be79","attempts":3}
+{"t":"2026-12-22T14:24:57.353Z","pid":14096,"kind":"mutant.start","key":"eef6888a6a","file":"src/lib/isEmail.js","line":110,"mutator":"EqualityOperator","status":"pending"}
+{"t":"2026-12-22T14:24:57.354Z","pid":14096,"kind":"smith.start","key":"eef6888a6a","attempt":1}
+{"t":"2026-12-22T14:32:31.542Z","pid":14096,"kind":"mutant.error","key":"eef6888a6a","attempt":1,"error":"Error: Tirion never reached the model: Couldn't reach the provider after retrying: error sending request for url (https://api.anthropic.com/v1/messages): dns error: No such host is known. (os error 11001); gave up after 7 reconnect attempts over 74s · check your connection, then try again\n    at handleMutant (file:///C:/Users/MY%20PC/Desktop/mutant-night/src/pipeline.mjs:66:41)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///C:/Users/MY%20PC/Desktop/mutant-night/src/resilience.mjs:25:21\n    at async Object.execute (file:///C:/Users/MY%20PC/Desktop/mutant-night/src/workflow.mjs:35:19)\n    at async ToolRegistry.executeOnce (file:///C:/Users/MY%20PC/Desktop/mutant-night/node_modules/@future-agi/omega-core/dist/tools.js:675:27)\n    at async ToolRegistry.execute (file:///C:/Users/MY%20PC/Desktop/mutant-night/node_modules/@future-agi/omega-core/dist/tools.js:538:20)\n    at async inScope (file:///C:/Users/MY%20PC/Desktop/mutant-night/node_modules/@future-agi/omega-core/dist/trace-context/active-trace-headers.js:26:16)\n    at async runWithWorkflowInterrupts (file:///C:/Users/MY%20PC/Desktop/mutant-night/node_modules/@future-agi/omega-core/dist/workflow-tool-interrupt.js:91:18)\n    at async AgentWorkflowRunner.executeNode (file:///C:/Users/MY%20PC/Desktop/mutant-night/node_modules/@future-agi/omega-core/dist/workflow.js:2093:59)\n    at async AgentWorkflowRunner.runNode (file:///C:/Users/MY%20PC/Desktop/mutant-night/node_modules/@future-agi/omega-core/dist/workflow.js:1540:87)"}
+{"t":"2026-12-22T14:32:36.690Z","pid":14096,"kind":"night.wait","key":"eef6888a6a","seconds":1800}
+{"t":"2026-12-22T15:02:40.342Z","pid":14096,"kind":"mutant.start","key":"eef6888a6a","file":"src/lib/isEmail.js","line":110,"mutator":"EqualityOperator","status":"pending"}
+{"t":"2026-12-22T15:02:41.263Z","pid":14096,"kind":"smith.start","key":"eef6888a6a","attempt":1}
+{"t":"2026-12-22T16:13:30.637Z","pid":6272,"kind":"night.resume","mutants":39,"publish":true,"from":21}
+{"t":"2026-12-22T16:13:30.899Z","pid":6272,"kind":"mutant.start","key":"eef6888a6a","file":"src/lib/isEmail.js","line":110,"mutator":"EqualityOperator","status":"pending"}
+{"t":"2026-12-22T16:13:30.901Z","pid":6272,"kind":"smith.start","key":"eef6888a6a","attempt":1}
+{"t":"2026-12-22T16:28:52.186Z","pid":6272,"kind":"smith.done","key":"eef6888a6a","ok":true,"seconds":919,"usd":0.003272,"wroteTest":true}
+{"t":"2026-12-22T16:28:52.187Z","pid":6272,"kind":"warden.verify","key":"eef6888a6a"}
